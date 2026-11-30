@@ -117,8 +117,14 @@ internal sealed class DemoSetupModule() : Module("SupertextDemo.DemoSetup")
             return;
         }
         var userManager = services.GetRequiredService<UserManager<AdminApplicationUser>>();
-        if (await userManager.FindByNameAsync(email) is not null || await userManager.FindByEmailAsync(email) is not null)
+        var existing = await userManager.FindByNameAsync(email) ?? await userManager.FindByEmailAsync(email);
+        if (existing is not null)
         {
+            // Existing accounts are never changed; say whether the variable still signs in, so a changed
+            // variable or a typo is visible in the log (without logging the password).
+            var matches = await userManager.CheckPasswordAsync(existing, password);
+            Console.WriteLine($"supertext-demo: {prefix} account exists (user name {prefix}_EMAIL, enabled: {existing.UserEnabled}); {prefix}_PASSWORD " +
+                (matches ? "signs in." : "does NOT match its password: the account keeps the password it was created with."));
             return;
         }
         var user = new AdminApplicationUser
