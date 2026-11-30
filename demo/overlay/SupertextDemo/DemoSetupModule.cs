@@ -155,7 +155,11 @@ internal sealed class DemoSetupModule() : Module("SupertextDemo.DemoSetup")
         info.SetValue("UserPassword", userManager.PasswordHasher.HashPassword(user, password));
         info.UserPasswordLastChanged = DateTime.Now;
         info.UserSecurityStamp = Guid.NewGuid().ToString();
-        users.Set(info);
+        // Saving a user with administration access needs an administrator's context; the setup has no signed-in user.
+        using (new CMSActionContext { UseGlobalAdminContext = true })
+        {
+            users.Set(info);
+        }
 
         var role = (await services.GetRequiredService<IInfoProvider<RoleInfo>>().Get()
             .WhereEquals(nameof(RoleInfo.RoleName), roleName).TopN(1).GetEnumerableTypedResultAsync()).FirstOrDefault();
