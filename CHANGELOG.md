@@ -13,3 +13,4 @@ All notable changes to Supertext Translation for Xperience by Kentico. Format: o
 - Version reports, API key check and `GET /supertext/ping` through the bundled Supertext Plugin Health 0.4.0.
 - UI in English, German, French and Italian.
 - Bundled Supertext SDK 0.8.0 (API v2 client) and Plugin Health 0.4.0.
+- Demo: Kentico's Dancing Goat sample site with the package, German (Switzerland) and French (Switzerland) added, demo accounts from `DEMO_*` variables (`demo/`).

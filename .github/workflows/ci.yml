@@ -33,6 +33,9 @@ jobs:
         env:
           KENTICO: ${{ matrix.kentico }}
         run: dotnet test tests/Supertext.Kentico.Xperience.Translation.Tests -c Release "-p:KenticoVersion=$KENTICO"
+      - name: Demo entrypoint syntax
+        if: matrix.kentico == '31.0.0'
+        run: sh -n demo/entrypoint.sh
       - name: Pack
         if: matrix.kentico == '31.0.0'
         run: dotnet pack src/Supertext.Kentico.Xperience.Translation -c Release -o packages

@@ -124,10 +124,33 @@ To try the package in an Xperience project, reference the local build (`dotnet a
 
 ## Demo and end-to-end tests
 
-Not set up yet. Xperience by Kentico needs **SQL Server** and a **license key** even for development and CI. The plan, like the other plugins:
+### Demo (Railway: supertext-cms-demos → Kentico CMS)
 
-- `demo/`: a Dancing Goat or empty Xperience project with this package, SQL Server (`mcr.microsoft.com/mssql/server`) as a Railway service, the license key as a Railway variable, demo accounts from `DEMO_ADMIN_*` / `DEMO_EDITOR_*` created on start, two or more content languages and sample content.
-- `.github/workflows/e2e.yml`: the demo in Docker in CI (license key and `SUPERTEXT_API_KEY_V2` as secrets), a headless browser that translates a content item and a page against the real Supertext API, and the docs screenshots.
+`demo/Dockerfile` (built from the repository root) generates Kentico's **Dancing Goat** sample site from Kentico's own template (`dotnet new kentico-xperience-sample-mvc`, version `KENTICO_VERSION`, default 31.11.0), so no Kentico code is copied into this repository, references the package from `src/` and adds `demo/overlay/`:
+
+- `SupertextDemo/DemoSetupModule.cs`: on every start, idempotent: stores `KENTICO_LICENSE_KEY` (settings key `CMSLicenseKey`) when it differs, adds German (Switzerland) `de` (`de-CH`) and French (Switzerland) `fr` (`fr-CH`) next to Dancing Goat's English `en` and Spanish `es`, and creates the demo accounts if they don't exist: `DEMO_ADMIN_*` with the *Administrator* role, `DEMO_EDITOR_*` with Dancing Goat's *DancingGoat.DigitalChannelManager* role (Xperience has no editor role out of the box; this one edits Content hub and the website channel). Existing accounts are never changed; a password Xperience refuses skips that account with a warning in the log. Users sign in with the e-mail address.
+- `SupertextDemo/HealthController.cs`: `GET /health` for Railway's health check.
+
+`demo/entrypoint.sh` installs the database on the first start with Kentico's `dbmanager` (Dancing Goat sample data; the built-in `administrator` gets a random password), retrying while SQL Server isn't reachable, then starts the site on `$PORT`. The connection string and the macro signature salt (derived from the SQL password, so it is stable without being stored) come from the environment; dbmanager's copy in `appsettings.json` is removed again. `DEMO_RECREATE_DATABASE=1` installs the database again (deletes all demo content).
+
+Variables (only in Railway; see `demo/.env.example`): `SQL_SA_PASSWORD` (reference to the *MS SQL Server* service's `MSSQL_SA_PASSWORD`), `SQL_SERVER` (default `server.railway.internal`), `KENTICO_LICENSE_KEY`, `DEMO_ADMIN_EMAIL`, `DEMO_ADMIN_PASSWORD`, `DEMO_EDITOR_EMAIL`, `DEMO_EDITOR_PASSWORD`, `SUPERTEXT_API_KEY` (an API v2 key). SQL Server runs as its own service (`mcr.microsoft.com/mssql/server:2022-latest`, Express edition, volume on `/var/opt/mssql`, region Amsterdam).
+
+Without a license key Xperience answers every request with HTTP 500 ("You don't have a valid license"), `/health` included. Uploaded files and the data protection keys live in the container and are lost on a redeploy; the database keeps the content.
+
+Local run (needs Docker; SQL Server in a second container):
+
+```sh
+docker run -d --name mssql -p 1433:1433 -e ACCEPT_EULA=Y -e MSSQL_PID=Express -e MSSQL_SA_PASSWORD='<password>' mcr.microsoft.com/mssql/server:2022-latest
+docker build -f demo/Dockerfile -t kentico-demo .
+docker run --rm --network host -e SQL_SERVER=localhost -e SQL_SA_PASSWORD='<password>' -e PORT=8085 \
+  -e KENTICO_LICENSE_KEY='<key>' -e DEMO_ADMIN_EMAIL=… -e DEMO_ADMIN_PASSWORD=… kentico-demo
+```
+
+The image is large (about 5 GB: the .NET SDK is the runtime, because dbmanager runs against the project).
+
+### End-to-end tests and screenshots
+
+Not set up yet: `.github/workflows/e2e.yml` will start SQL Server and the demo in CI (secrets `KENTICO_LICENSE_KEY` and `SUPERTEXT_API_KEY_V2`), translate a content item and a page against the real Supertext API with a headless browser, and take the docs screenshots.
 
 ## CI, code quality and security checks
 
@@ -156,7 +179,7 @@ Publishing to nuget.org isn't automated yet (needs the Supertext NuGet account a
 
 ## Known limitations and roadmap
 
-- Not yet run against a live Xperience installation: the admin page placement (the Supertext tab under `WebPageLayout` uses the standard edit template), settings key creation and the write path need the demo above to be verified.
+- Not yet verified in a licensed installation: the admin page placement (the Supertext tab under `WebPageLayout` uses the standard edit template) and the write path. The settings key is created on start (checked with the demo without a license).
 - Page Builder widgets (`ContentItemCommonDataVisualBuilderWidgets`) and linked content items aren't translated yet.
 - No *Export for translation* / *Import translation* (XLIFF/HTML) yet; the SDK's `TranslationFiles` is bundled already.
 - No Supertext Localization Review (review service) yet.

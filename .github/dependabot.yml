@@ -28,3 +28,19 @@ updates:
     groups:
       actions:
         patterns: ["*"]
+  # The demo's base image is pinned by digest (OpenSSF Scorecard: Pinned-Dependencies); this keeps the
+  # digest current. A new .NET major is a decision, not an update.
+  - package-ecosystem: "docker"
+    directories:
+      - "/demo"
+    cooldown:
+      default-days: 7
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+    groups:
+      docker:
+        patterns: ["*"]
