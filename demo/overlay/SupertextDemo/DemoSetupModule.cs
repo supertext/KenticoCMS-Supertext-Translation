@@ -117,41 +117,63 @@ internal sealed class DemoSetupModule() : Module("SupertextDemo.DemoSetup")
             return;
         }
         var userManager = services.GetRequiredService<UserManager<AdminApplicationUser>>();
-        var existing = await userManager.FindByNameAsync(email) ?? await userManager.FindByEmailAsync(email);
-        if (existing is not null)
+        var users = services.GetRequiredService<IInfoProvider<UserInfo>>();
+        var existing = (await users.Get().Where(w => w.WhereEquals(nameof(UserInfo.UserName), email).Or().WhereEquals(nameof(UserInfo.Email), email))
+            .TopN(1).GetEnumerableTypedResultAsync()).FirstOrDefault();
+
+        // UserManager.CreateAsync doesn't create a usable account in Xperience: it invites the user (disabled,
+        // pending registration, random password, waiting for the invitation email). So the account is saved
+        // directly, enabled, with the password hashed by Xperience's own password hasher. An account still
+        // pending registration is one such invitation (the demo's earlier setup made those) and is completed;
+        // any other existing account is never changed.
+        if (existing is not null && !existing.UserIsPendingRegistration)
         {
-            // Existing accounts are never changed; say whether the variable still signs in, so a changed
-            // variable or a typo is visible in the log (without logging the password).
-            var matches = await userManager.CheckPasswordAsync(existing, password);
-            Console.WriteLine($"supertext-demo: {prefix} account exists (user name {prefix}_EMAIL, enabled: {existing.UserEnabled}); {prefix}_PASSWORD " +
+            var matches = await userManager.CheckPasswordAsync(new AdminApplicationUser(existing), password);
+            Console.WriteLine($"supertext-demo: {prefix} account exists (user name: the {prefix}_EMAIL address); {prefix}_PASSWORD " +
                 (matches ? "signs in." : "does NOT match its password: the account keeps the password it was created with."));
             return;
         }
-        var user = new AdminApplicationUser
+
+        var user = existing is null ? new AdminApplicationUser { UserName = email, Email = email } : new AdminApplicationUser(existing);
+        var errors = new System.Collections.Generic.List<string>();
+        foreach (var validator in userManager.PasswordValidators)
         {
-            UserName = email,
-            Email = email,
-            UserEnabled = true,
-            UserAdministrationAccess = true,
-        };
-        var result = await userManager.CreateAsync(user, password);
-        if (!result.Succeeded)
+            var check = await validator.ValidateAsync(userManager, user, password);
+            errors.AddRange(check.Errors.Select(e => e.Code));
+        }
+        if (errors.Count > 0)
         {
-            Console.WriteLine($"supertext-demo: WARNING {prefix} account not created ({string.Join(" ", result.Errors.Select(e => e.Code))}); check {prefix}_PASSWORD against Xperience's password rules.");
+            Console.WriteLine($"supertext-demo: WARNING {prefix} account not created ({string.Join(" ", errors.Distinct())}); check {prefix}_PASSWORD against Xperience's password rules.");
             return;
         }
+
+        var info = existing ?? new UserInfo { UserName = email, Email = email };
+        info.UserEnabled = true;
+        info.UserIsPendingRegistration = false;
+        info.UserAdministrationAccess = true;
+        info.UserIsExternal = false;
+        info.SetValue("UserPassword", userManager.PasswordHasher.HashPassword(user, password));
+        info.UserPasswordLastChanged = DateTime.Now;
+        info.UserSecurityStamp = Guid.NewGuid().ToString();
+        users.Set(info);
+
         var role = (await services.GetRequiredService<IInfoProvider<RoleInfo>>().Get()
             .WhereEquals(nameof(RoleInfo.RoleName), roleName).TopN(1).GetEnumerableTypedResultAsync()).FirstOrDefault();
-        var created = (await services.GetRequiredService<IInfoProvider<UserInfo>>().Get()
-            .WhereEquals(nameof(UserInfo.UserName), email).TopN(1).GetEnumerableTypedResultAsync()).FirstOrDefault();
-        if (role is not null && created is not null)
+        if (role is not null)
         {
-            // Assigning the Administrator role needs an administrator's context; the demo setup has no signed-in user.
-            using (new CMSActionContext { UseGlobalAdminContext = true })
+            var userRoles = services.GetRequiredService<IInfoProvider<UserRoleInfo>>();
+            var hasRole = userRoles.Get().WhereEquals(nameof(UserRoleInfo.UserID), info.UserID).WhereEquals(nameof(UserRoleInfo.RoleID), role.RoleID).Any();
+            if (!hasRole)
             {
-                services.GetRequiredService<IInfoProvider<UserRoleInfo>>().Set(new UserRoleInfo { UserID = created.UserID, RoleID = role.RoleID });
+                // Assigning the Administrator role needs an administrator's context; the demo setup has no signed-in user.
+                using (new CMSActionContext { UseGlobalAdminContext = true })
+                {
+                    userRoles.Set(new UserRoleInfo { UserID = info.UserID, RoleID = role.RoleID });
+                }
             }
         }
-        Console.WriteLine($"supertext-demo: {prefix} account created (role {roleName}).");
+        var signsIn = await userManager.CheckPasswordAsync(new AdminApplicationUser(info), password);
+        Console.WriteLine($"supertext-demo: {prefix} account {(existing is null ? "created" : "completed (it was an unfinished invitation)")} (role {roleName}); {prefix}_PASSWORD " +
+            (signsIn ? "signs in." : "does NOT sign in: check the log above."));
     }
 }
