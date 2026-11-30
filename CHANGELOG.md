@@ -4,6 +4,8 @@ All notable changes to Supertext Translation for Xperience by Kentico. Format: o
 
 ## Unreleased
 
+## 1.0.0 — 2026-11-30
+
 ### Added
 
 - First version of the NuGet package `Supertext.Kentico.Xperience.Translation` for Xperience by Kentico 31 (.NET 10).

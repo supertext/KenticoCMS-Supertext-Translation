@@ -7,7 +7,7 @@
     <NoWarn>$(NoWarn);CS8632</NoWarn>
     <ImplicitUsings>enable</ImplicitUsings>
     <RootNamespace>Supertext.Kentico.Xperience.Translation</RootNamespace>
-    <Version>0.1.0</Version>
+    <Version>1.0.0</Version>
     <PackageId>Supertext.Kentico.Xperience.Translation</PackageId>
     <Title>Supertext Translation for Xperience by Kentico</Title>
     <Authors>Supertext AG</Authors>
