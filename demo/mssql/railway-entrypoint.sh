@@ -15,14 +15,19 @@ fi
 
 # A first start that crashed (for example before trace flag 1800) leaves a master that still points at
 # Microsoft's build paths for model and msdb, and SQL Server then stops at every start. The marker is
-# written once SQL Server has come up; system databases without it are moved aside (not deleted) so
-# SQL Server sets itself up again. User databases in the same folder move with them.
+# written once SQL Server has come up; system databases without it are deleted so SQL Server sets
+# itself up again (the demo database is recreated by the Kentico service). Folders an earlier version
+# of this script moved aside are deleted too.
 marker="$data/.supertext-sql-ready"
 if [ -f "$data/data/master.mdf" ] && [ ! -f "$marker" ]; then
-  aside="$data/data.incomplete-$(date -u +%Y%m%d%H%M%S)"
-  echo "[supertext-sql] the system databases never finished their first start: moving them to $aside"
-  mv "$data/data" "$aside"
+  echo "[supertext-sql] the system databases never finished their first start: deleting them"
+  rm -rf "$data/data"
 fi
+for old in "$data"/data.incomplete-*; do
+  [ -e "$old" ] || continue
+  echo "[supertext-sql] deleting $old"
+  rm -rf "$old"
+done
 
 /opt/mssql/bin/mssql-conf traceflag 1800 on >/dev/null
 /opt/mssql/bin/mssql-conf set coredump.coredumptype mini >/dev/null
