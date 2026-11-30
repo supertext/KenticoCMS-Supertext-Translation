@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Checks the package against a newer Xperience refresh: see Program.cs and scripts/check-xperience-api.sh.
+       Referencing Xperience here only puts the newer Xperience assemblies into the output folder. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <IsPackable>false</IsPackable>
+    <NuGetAuditMode>direct</NuGetAuditMode>
+    <KenticoVersion Condition="'$(KenticoVersion)' == ''">31.*</KenticoVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="System.Reflection.MetadataLoadContext" Version="10.0.0" />
+    <PackageReference Include="Kentico.Xperience.Admin" Version="$(KenticoVersion)" />
+    <PackageReference Include="Kentico.Xperience.WebApp" Version="$(KenticoVersion)" />
+  </ItemGroup>
+</Project>

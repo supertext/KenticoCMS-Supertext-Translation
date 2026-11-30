@@ -28,11 +28,13 @@ src/Supertext.Kentico.Xperience.Translation/
     ContentLanguages.cs           content languages
     ContentTranslator.cs          read source version → translate → create/update drafts
     SupertextReporting.cs         runs the reporter, stores its state
+    XperienceCompat.cs            calls whose signature differs between 31.x refreshes
   Admin/                          administration pages, form option providers, page parameter binder
   Controllers/PingController.cs
 lib/supertext-sdk/                bundled Supertext SDK (do not edit)
 lib/supertext-plugin-health/      bundled Supertext Plugin Health (do not edit)
 tests/                            xUnit v3 tests (Core, resources)
+tools/XperienceApiCheck/          checks the 31.0.0 build against a newer refresh (see Xperience versions)
 ```
 
 The root namespace `Supertext.Kentico.Xperience.Translation` contains `Kentico`. Inside it, a qualified name like `Kentico.Xperience.Admin.Base.X` resolves to `Supertext.Kentico.Xperience…` and fails: refer to Kentico types through `using` directives at the top of the file (or `global::`).
@@ -109,6 +111,12 @@ scripts/vendor-plugin-health.sh [commit-or-branch]  # or PLUGIN_HEALTH_DIR=/path
 ```
 
 run the tests and commit with a CHANGELOG entry. `COMMIT` and `VERSION` in each folder say what is bundled (SDK 0.8.0, Plugin Health 0.4.0).
+
+## Xperience versions
+
+The package supports every Xperience by Kentico 31.x refresh. It is compiled against the oldest, 31.0.0, so it only uses APIs that exist there; CI also builds it against the newest 31.x. Building is not enough, though: a method whose signature changes in a later refresh (even by gaining an optional parameter) still compiles, but the 31.0.0 build then throws `MissingMethodException` in the CMS. That happened with `ContentItemDataConverter.ConvertToSystemType`, which got a third parameter by 31.11.
+
+`scripts/check-xperience-api.sh [version]` finds such changes: it builds the package against 31.0.0 and checks that every Xperience member it calls exists, with the same parameters, in the given refresh (default `31.*`, the newest), using `tools/XperienceApiCheck`. CI runs it in the `31.*` job. When it reports a member, call it through `Services/XperienceCompat.cs`, which picks the overload that exists at runtime.
 
 ## Local setup and tests
 

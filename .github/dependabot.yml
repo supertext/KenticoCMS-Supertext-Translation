@@ -4,6 +4,7 @@ updates:
     directories:
       - "/src/*"
       - "/tests/*"
+      - "/tools/*"
     # New versions wait a week before Dependabot proposes them (time for a bad release to be pulled).
     cooldown:
       default-days: 7

@@ -96,7 +96,7 @@ public sealed class ContentTranslator(
 
         var formFields = FormFields(item.ContentItemContentTypeID);
         var sourceData = await dataRetriever.GetContentItemData(item, source.Id, isLatest: true, cancellationToken);
-        var values = formFields.ToDictionary(f => f.Name, f => ContentItemDataConverter.ConvertToSystemType(f, sourceData.GetValue(f.Name)), StringComparer.OrdinalIgnoreCase);
+        var values = formFields.ToDictionary(f => f.Name, f => XperienceCompat.ConvertToSystemType(f, sourceData.GetValue(f.Name)), StringComparer.OrdinalIgnoreCase);
         var definitions = formFields.Select(Definition).ToList();
         var segments = TranslatableFields.Segments(sourceMetadata.ContentItemLanguageMetadataDisplayName, definitions, values);
         if (!segments.Any(s => s.Key != TranslatableFields.DisplayNameKey))
