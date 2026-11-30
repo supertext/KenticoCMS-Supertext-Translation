@@ -13,6 +13,17 @@ if [ "$(stat -c %u "$data")" != "$(id -u mssql)" ]; then
   chown -R mssql:"$(id -g mssql)" "$data"
 fi
 
+# A first start that crashed (for example before trace flag 1800) leaves a master that still points at
+# Microsoft's build paths for model and msdb, and SQL Server then stops at every start. The marker is
+# written once SQL Server has come up; system databases without it are moved aside (not deleted) so
+# SQL Server sets itself up again. User databases in the same folder move with them.
+marker="$data/.supertext-sql-ready"
+if [ -f "$data/data/master.mdf" ] && [ ! -f "$marker" ]; then
+  aside="$data/data.incomplete-$(date -u +%Y%m%d%H%M%S)"
+  echo "[supertext-sql] the system databases never finished their first start: moving them to $aside"
+  mv "$data/data" "$aside"
+fi
+
 /opt/mssql/bin/mssql-conf traceflag 1800 on >/dev/null
 /opt/mssql/bin/mssql-conf set coredump.coredumptype mini >/dev/null
 chown mssql:"$(id -g mssql)" "$data/mssql.conf" 2>/dev/null || true
@@ -22,6 +33,12 @@ export HOME=$data
 setpriv --reuid="$(id -u mssql)" --regid="$(id -g mssql)" --init-groups \
   /opt/mssql/bin/launch_sqlservr.sh /opt/mssql/bin/sqlservr &
 server=$!
+( for _ in $(seq 1 120); do
+    sleep 5
+    if [ -f "$data/log/errorlog" ] && tr -d '\000' <"$data/log/errorlog" | grep -q "ready for client connections"; then
+      touch "$marker"; echo "[supertext-sql] SQL Server is ready"; break
+    fi
+  done ) &
 # The stock launcher doesn't pass signals on: stop SQL Server on a redeploy so it shuts down cleanly.
 trap 'pkill -TERM -x sqlservr 2>/dev/null || true' TERM INT
 rc=0
