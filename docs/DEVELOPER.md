@@ -6,7 +6,7 @@
 
 It adds:
 
-- **Configuration → Supertext Translation** (`Admin/SupertextApplication`): *Settings* (`Admin/SettingsPage`) and *Language mapping* (`Admin/LanguageMappingPages`), built from Xperience's own page templates (edit form, listing), so the package ships no client-side code.
+- **Configuration → Supertext Translation** (`Admin/SupertextApplication`): *Settings* (`Admin/SettingsPage`) and *Language mapping* (`Admin/LanguageMappingPages`), built from Xperience's own page templates (edit form, listing), so the package ships no client-side code. The application tile uses Xperience's built-in *Translate* icon: applications can only use icons from Xperience's own icon set, so the Supertext logo (`icon.png`, the same logo as the Craft CMS plugin's icon; the source SVG is in the private repo `supertext/integrations-demo-assets` under `brand/`) is the NuGet package icon instead.
 - a **Supertext** tab on content items (child of `ContentItemEditSection`) and on pages (child of `WebPageLayout`): `Admin/TranslateTabs`, an edit form whose submit translates.
 - `GET /supertext/ping` (`Controllers/PingController`) for Supertext Plugin Health.
 
