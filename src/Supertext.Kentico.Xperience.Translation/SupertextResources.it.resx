@@ -81,4 +81,16 @@
   <data name="supertext.translate.targets.explanation" xml:space="preserve"><value>Preselezionate: le lingue in cui questo elemento non esiste ancora.</value></data>
   <data name="supertext.translate.targets.label" xml:space="preserve"><value>In</value></data>
   <data name="supertext.translate.updated" xml:space="preserve"><value>{0}: nuova bozza con i testi tradotti ({1} testi). La verifichi e la pubblichi quando è pronta.</value></data>
+  <data name="supertext.taxonomy.headline" xml:space="preserve"><value>Tradurre i tag con Supertext</value></data>
+  <data name="supertext.taxonomy.intro" xml:space="preserve"><value>Traduce il nome di questa tassonomia e i titoli e le descrizioni di tutti i suoi tag dalla lingua predefinita nelle lingue scelte. I tag non hanno bozze: le traduzioni vengono salvate subito e può modificarle nella gestione dei tag.</value></data>
+  <data name="supertext.taxonomy.targets.explanation" xml:space="preserve"><value>Preselezionate: le lingue in cui alcuni tag non hanno ancora un titolo.</value></data>
+  <data name="supertext.taxonomy.overwrite.label" xml:space="preserve"><value>Sovrascrivere le traduzioni esistenti</value></data>
+  <data name="supertext.taxonomy.overwrite.explanation" xml:space="preserve"><value>Senza questa opzione vengono tradotti solo i testi che non hanno ancora una traduzione. Con essa vengono sostituite anche le traduzioni esistenti.</value></data>
+  <data name="supertext.taxonomy.translated" xml:space="preserve"><value>{0}: {1} testi tradotti e salvati.</value></data>
+  <data name="supertext.taxonomy.uptodate" xml:space="preserve"><value>{0}: niente da tradurre, tutti i testi hanno già una traduzione. Scelga «Sovrascrivere le traduzioni esistenti» per sostituirle.</value></data>
+  <data name="supertext.taxonomy.notsaved" xml:space="preserve"><value>{0}: tradotto, ma Xperience non è riuscito a salvare i tag. I dettagli si trovano nel registro eventi.</value></data>
+  <data name="supertext.taxonomy.shortened" xml:space="preserve"><value>{0}: {1} titolo/i superava/no i 200 caratteri ed è/sono stato/i accorciato/i. La preghiamo di verificarli.</value></data>
+  <data name="supertext.taxonomy.notranslatable" xml:space="preserve"><value>Questa tassonomia non ha testi da tradurre nella lingua predefinita.</value></data>
+  <data name="supertext.taxonomy.notfound" xml:space="preserve"><value>Questa tassonomia o la lingua predefinita non è stata trovata.</value></data>
+  <data name="supertext.taxonomy.nolanguages" xml:space="preserve"><value>Scelga almeno una lingua diversa dalla lingua predefinita.</value></data>
 </root>

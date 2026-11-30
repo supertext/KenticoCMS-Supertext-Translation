@@ -18,6 +18,7 @@ src/Supertext.Kentico.Xperience.Translation/
   Core/                           no Xperience dependency, unit-tested
     LanguageMapping.cs            content languages → Supertext codes
     TranslatableFields.cs         which fields are sent, segments, display name, field sizes
+    TaxonomyTexts.cs              which taxonomy and tag texts are sent, title length
     SupertextApi.cs               the SDK's API v2 client: key, endpoint, translate, error codes
     Messages.cs                   error/key-check → resource key; HTML → plain text for notifications
     SupertextSettings.cs          settings JSON
@@ -27,6 +28,7 @@ src/Supertext.Kentico.Xperience.Translation/
     SettingsStore.cs              settings key, data protection, environment overrides
     ContentLanguages.cs           content languages
     ContentTranslator.cs          read source version → translate → create/update drafts
+    TaxonomyTranslator.cs         taxonomy and tag titles/descriptions → their per-language metadata
     SupertextReporting.cs         runs the reporter, stores its state
     XperienceCompat.cs            calls whose signature differs between 31.x refreshes
   Admin/                          administration pages, form option providers, page parameter binder
@@ -53,6 +55,16 @@ The root namespace `Supertext.Kentico.Xperience.Translation` contains `Kentico`.
 5. Nothing is published. Workflows apply as for any draft.
 
 Errors from Supertext become one result per language with a message (`Core/Messages.ForError`); a 401/403 also tells Plugin Health the key is invalid. Unexpected exceptions while saving go to the event log (`ContentTranslator`, `SAVE`).
+
+## How tags are translated
+
+Configuration → Taxonomies → a taxonomy → **Supertext** (`Admin/TaxonomySupertextPage`, a page under Xperience's `TaxonomyEditSection`, *Update* on the Taxonomies application). Xperience keeps a taxonomy's title (`TaxonomyTitle`) and its tags' titles and descriptions (`TagTitle`, `TagDescription`) in the **default content language**; the other languages are in `TaxonomyMetadata` / `TagMetadata` (JSON, `Translations` keyed by `ContentLanguageGUID`), which the tag edit form reads and writes. `Services/TaxonomyTranslator`:
+
+1. loads the taxonomy and its tags, and the default language's texts;
+2. per target language: `Core/TaxonomyTexts.Segments` picks the non-blank default-language texts whose translation is empty (all of them with *Overwrite*), keyed `taxonomy.title`, `tag.<guid>.title`, `tag.<guid>.description`; one API v2 request, plain text;
+3. writes the translations into the metadata (titles one line, at most 200 characters like the edit form) and saves the taxonomy and each changed tag with `IInfoProvider<…>.Set`. Other languages' translations are kept. Tags have no drafts, so this is live at once.
+
+The page preselects the languages in which the taxonomy or a tag has no title yet.
 
 ## Supertext API (v2)
 
@@ -187,9 +199,9 @@ The job *Publish to NuGet* (environment `nuget`) then packs the tagged version a
 
 ## Known limitations and roadmap
 
-- Not yet verified in a licensed installation: the admin page placement (the Supertext tab under `WebPageLayout` uses the standard edit template) and the write path. The settings key is created on start (checked with the demo without a license).
+- Verified in the licensed demo (Xperience 31.11): the Supertext tab in Content hub and translating a content item into a draft. Not yet verified there: pages in a website channel, overwrite, and the taxonomy page.
 - Page Builder widgets (`ContentItemCommonDataVisualBuilderWidgets`) and linked content items aren't translated yet.
 - No *Export for translation* / *Import translation* (XLIFF/HTML) yet; the SDK's `TranslationFiles` is bundled already.
 - No Supertext Localization Review (review service) yet.
 - Translations run in the request; very large pages into many languages can take a minute. A background job with progress would be the next step.
-- Uses a few public types from Kentico's `*.Internal` namespaces (`IContentItemDataInfoRetriever`, `ReusableFieldSchemaUtils`, `IContentItemAssetPathProvider`, `IWebPageAclRolePermissionEvaluator`), the same AIRA uses; Kentico may change them in a refresh, which the CI build against the newest 31.x would catch.
+- Uses a few public types from Kentico's `*.Internal` namespaces (`IContentItemDataInfoRetriever`, `ReusableFieldSchemaUtils`, `IContentItemAssetPathProvider`, `IWebPageAclRolePermissionEvaluator`), the same AIRA uses; Kentico may change them in a refresh. The CI build against the newest 31.x and `scripts/check-xperience-api.sh` catch that.

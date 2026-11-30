@@ -81,4 +81,16 @@
   <data name="supertext.translate.targets.explanation" xml:space="preserve"><value>Preselected: the languages this item doesn’t exist in yet.</value></data>
   <data name="supertext.translate.targets.label" xml:space="preserve"><value>Into</value></data>
   <data name="supertext.translate.updated" xml:space="preserve"><value>{0}: new draft with the translated texts ({1} texts). Review and publish it when it’s ready.</value></data>
+  <data name="supertext.taxonomy.headline" xml:space="preserve"><value>Translate tags with Supertext</value></data>
+  <data name="supertext.taxonomy.intro" xml:space="preserve"><value>Translates the name of this taxonomy and the titles and descriptions of all its tags from the default language into the languages you choose. Tags have no drafts: the translations are saved right away, and you can change them under Tag management.</value></data>
+  <data name="supertext.taxonomy.targets.explanation" xml:space="preserve"><value>Preselected: the languages in which tags still lack a title.</value></data>
+  <data name="supertext.taxonomy.overwrite.label" xml:space="preserve"><value>Overwrite existing translations</value></data>
+  <data name="supertext.taxonomy.overwrite.explanation" xml:space="preserve"><value>Without this, only texts that have no translation yet are translated. With it, existing translations are replaced too.</value></data>
+  <data name="supertext.taxonomy.translated" xml:space="preserve"><value>{0}: {1} texts translated and saved.</value></data>
+  <data name="supertext.taxonomy.uptodate" xml:space="preserve"><value>{0}: nothing to translate, every text already has a translation. Choose “Overwrite existing translations” to replace them.</value></data>
+  <data name="supertext.taxonomy.notsaved" xml:space="preserve"><value>{0}: translated, but Xperience couldn’t save the tags. Details are in the event log.</value></data>
+  <data name="supertext.taxonomy.shortened" xml:space="preserve"><value>{0}: {1} title(s) were longer than 200 characters and were shortened. Please check them.</value></data>
+  <data name="supertext.taxonomy.notranslatable" xml:space="preserve"><value>This taxonomy has no texts to translate in the default language.</value></data>
+  <data name="supertext.taxonomy.notfound" xml:space="preserve"><value>This taxonomy or the default language couldn’t be found.</value></data>
+  <data name="supertext.taxonomy.nolanguages" xml:space="preserve"><value>Choose at least one language other than the default language.</value></data>
 </root>
