@@ -1,0 +1,30 @@
+version: 2
+updates:
+  - package-ecosystem: "nuget"
+    directories:
+      - "/src/*"
+      - "/tests/*"
+    # New versions wait a week before Dependabot proposes them (time for a bad release to be pulled).
+    cooldown:
+      default-days: 7
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
+    ignore:
+      # The lowest Xperience by Kentico version the package supports (see docs/DEVELOPER.md -> Dependency
+      # updates): raising it would force every site to update Xperience. CI also builds against the newest 31.x.
+      - dependency-name: "Kentico.Xperience.Admin"
+    groups:
+      minor-and-patch:
+        update-types: ["minor", "patch"]
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    # New versions wait a week before Dependabot proposes them (time for a bad release to be pulled).
+    cooldown:
+      default-days: 7
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
+    groups:
+      actions:
+        patterns: ["*"]

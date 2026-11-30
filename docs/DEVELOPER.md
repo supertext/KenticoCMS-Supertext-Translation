@@ -1,0 +1,164 @@
+# Developer guide
+
+## Overview
+
+`Supertext.Kentico.Xperience.Translation` is a NuGet package for Xperience by Kentico 31 (.NET 10). It runs inside the customer's Xperience application, like Kentico's own integrations (Lucene, Algolia): Xperience has no app marketplace and no OAuth install flow, and content can only be written through Xperience's in-process APIs, so there is no hosted service (unlike the Wix, Mailchimp, HubSpot and Shopify apps).
+
+It adds:
+
+- **Configuration → Supertext Translation** (`Admin/SupertextApplication`): *Settings* (`Admin/SettingsPage`) and *Language mapping* (`Admin/LanguageMappingPages`), built from Xperience's own page templates (edit form, listing), so the package ships no client-side code.
+- a **Supertext** tab on content items (child of `ContentItemEditSection`) and on pages (child of `WebPageLayout`): `Admin/TranslateTabs`, an edit form whose submit translates.
+- `GET /supertext/ping` (`Controllers/PingController`) for Supertext Plugin Health.
+
+```
+src/Supertext.Kentico.Xperience.Translation/
+  SupertextTranslationModule.cs   module: services (OnPreInit), settings key (on start), resource registration
+  ServiceCollectionExtensions.cs  AddSupertextTranslation()
+  SupertextResources*.resx        UI texts: English, German, French, Italian
+  Core/                           no Xperience dependency, unit-tested
+    LanguageMapping.cs            content languages → Supertext codes
+    TranslatableFields.cs         which fields are sent, segments, display name, field sizes
+    SupertextApi.cs               the SDK's API v2 client: key, endpoint, translate, error codes
+    Messages.cs                   error/key-check → resource key; HTML → plain text for notifications
+    SupertextSettings.cs          settings JSON
+    VersionReports.cs             Plugin Health glue (reports, key check, ping)
+    PackageVersion.cs             version from the assembly
+  Services/                       Xperience side
+    SettingsStore.cs              settings key, data protection, environment overrides
+    ContentLanguages.cs           content languages
+    ContentTranslator.cs          read source version → translate → create/update drafts
+    SupertextReporting.cs         runs the reporter, stores its state
+  Admin/                          administration pages, form option providers, page parameter binder
+  Controllers/PingController.cs
+lib/supertext-sdk/                bundled Supertext SDK (do not edit)
+lib/supertext-plugin-health/      bundled Supertext Plugin Health (do not edit)
+tests/                            xUnit v3 tests (Core, resources)
+```
+
+The root namespace `Supertext.Kentico.Xperience.Translation` contains `Kentico`. Inside it, a qualified name like `Kentico.Xperience.Admin.Base.X` resolves to `Supertext.Kentico.Xperience…` and fails: refer to Kentico types through `using` directives at the top of the file (or `global::`).
+
+## How a translation works
+
+`Services/ContentTranslator.TranslateAsync`:
+
+1. Loads the content item, the source language (the language version the editor has open) and its language metadata (display name). Folders and the website root have no content type and are refused.
+2. Reads the source version's latest data (`IContentItemDataInfoRetriever.GetContentItemData(…, isLatest: true)`, the draft if there is one) and the content type's form fields, reusable field schemas included (`FormHelper.GetFormInfo(ReusableFieldSchemaUtils.GetPrefixedContentTypeName(className))`), as AIRA's translation does.
+3. `Core/TranslatableFields` picks the fields: data type `text`, `longtext` or `richtexthtml`; the field's **Include in translation** setting on (`FormFieldPropertyEnum.IncludeInTranslation`, default true, the switch AIRA uses); not edited with a non-prose component (code editor, code name, e-mail, link, drop-down, radio group, tag selectors, …); not blank. Plus the display name (key `__displayName`). Rich text is one HTML segment per field; everything else plain text.
+4. Per target language, one after the other: if a language version exists and *Overwrite* is off, skip. Otherwise translate (`Core/SupertextApi.TranslateAsync`, API v2) and write:
+   - **new language version:** all field values copied from the source (asset fields as `ContentItemAssetMetadataWithSource` pointing at the source file with a new identifier, so Xperience copies the file), translated values on top; then `IContentItemManager.TryCreateLanguageVariant` (reusable and headless items) or `IWebPageManager.TryCreateLanguageVariant` (pages, so the URL is created). The new version is a draft.
+   - **existing version (Overwrite):** `TryCreateDraft` (a no-op if it is already a draft), `TryUpdateDraft` with only the translated fields, and the display name through `UpdateLanguageMetadata`.
+   Plain-text values longer than their `text` field's size are cut at a word boundary (counted and reported to the editor); rich text is never cut. Display names are one line of at most 100 characters.
+5. Nothing is published. Workflows apply as for any draft.
+
+Errors from Supertext become one result per language with a message (`Core/Messages.ForError`); a 401/403 also tells Plugin Health the key is invalid. Unexpected exceptions while saving go to the event log (`ContentTranslator`, `SAVE`).
+
+## Supertext API (v2)
+
+The package uses **Supertext's API v2**, the platform API (`https://api-platform.supertext.com/v1/`), through the bundled SDK's `Sdk.V2.SupertextClient`:
+
+- **Key:** a workspace key `st_live_…`, sent as `Authorization: Bearer <key>`. A pasted `Bearer ` is stripped (`SupertextApi.NormalizeApiKey`).
+- **Translation:** `TranslateTextsAsync` with keyed segments: plain-text segments in `POST translate/ai/text` requests of up to 10,000 characters, HTML segments in separate requests with `tag_handling: html` (so each field is translated on its own), a single longer segment through the file endpoint as an HTML document. Blank segments come back unchanged without being sent.
+- **Politeness:** `more`/`less` only for targets that offer it (`LanguageMapping.PolitenessFor`); otherwise the default, which Supertext would otherwise reject.
+- **Key check:** `GET account` (cost-free), via the SDK's `CheckApiKeyAsync`.
+- **Errors:** the SDK's v2 codes (`missing_api_key`, `authentication_failure`, `insufficient_credit`, `invalid_request`, `too_many_requests`, `service_unavailable`, …) map to the messages in `Core/Messages`. HTTP 429 is retried by the SDK (up to 4 times).
+- **Endpoint override:** `SUPERTEXT_API_ENDPOINT` / `Supertext:Endpoint`, only https (or http on localhost, for a stand-in). Anything else is ignored so the key is never sent in clear text.
+
+There is no *Classic API* (v1) option, unlike the older plugins: this package was built on v2 from the start. Watch links in rich text when testing against the live API: in November 2026 v2 mishandled links in some plugins (the reason the others default to v1).
+
+## Language codes
+
+`Core/LanguageMapping`, by the SDK's `Languages` rules (the same in every Supertext plugin):
+
+1. **The mapping** (Configuration → Supertext Translation → Language mapping), keyed by the content language's **code name**, stored in the settings JSON. A drop-down per language with the SDK's `TargetOptions()` (English name and code); the empty option means "use the suggestion".
+2. Else **an exact match** of the language's **culture format** (`ContentLanguageCultureFormat`, e.g. `de-CH`, `fr_CH`), then of its code name.
+3. Else **the SDK default** where one is obvious (`de` → `de-DE`, `en` → `en-US`, `es-ES` → `es`, `zh-TW` → `zh-Hant`).
+4. Else the error `unsupported_language`: nothing is sent, and the editor is told which language to map.
+
+As the source, a mapped code is sent in its source form (`de-CH` → `de`, `gsw-u-sd-chzh` → `gsw`). Unit tests: `LanguageMappingTests`.
+
+## UI texts
+
+`SupertextResources.resx` (English) and `.de`, `.fr`, `.it`, registered with `[assembly: RegisterLocalizationResource(typeof(SupertextResources), …)]` for the usual admin cultures (`en-us`, `de`, `de-ch`, `fr-ch`, …; a regional culture falls back to its language). Page names and form labels use localization expressions (`{$supertext.settings.page$}`), code uses `LocalizationService.GetString(key)`. Formal address (Sie, vous, Lei); "Supertext", placeholders and URLs are never translated.
+
+Notifications (`AddSuccessMessage` etc.) can't show HTML in Xperience 31.0, so texts with links go through `PlainText.FromHtml` there (link text followed by the URL); callouts on the pages show them as links that open in a new tab.
+
+`LocalizationTests` checks that every key used in the code exists, that no key is unused, that all four files have the same keys, placeholders, tags and URLs, that German, French and Italian use the formal address, and that the compiled satellite assemblies fall back from `de-CH` to `de`.
+
+## Settings storage
+
+One hidden settings key, `SupertextTranslationSettings` (`KeyIsCustom`, `KeyIsHidden`, created on application start by `SettingsStore.EnsureKey`), holds `Core/SupertextSettings` as JSON: the API key encrypted with ASP.NET Core data protection (purpose `Supertext.Kentico.Xperience.Translation.ApiKey`), the form of address, the language mapping, the version reports switch and Plugin Health's reporter state. Writes go through `SettingsStore.UpdateAsync` (one writer at a time per process). The environment and configuration win over the stored key (`SUPERTEXT_API_KEY`, `Supertext:ApiKey`).
+
+## Version reports (Supertext Plugin Health)
+
+`Core/VersionReports` wraps Plugin Health's `InstallationReporter` with the SDK's v2 key check; `Services/SupertextReporting` runs it and stores the state:
+
+- after the settings are saved and on *Check API key* (key check, `installed` / `settings_saved`),
+- in the background when an editor translates (`onRequest`),
+- once when Supertext rejects the key during a translation (`authentication_failed`),
+- on *Send configuration to Supertext*: the loaded assemblies named `Kentico.Xperience.*`, `XperienceCommunity.*` or `*.Xperience.*` that don't carry Xperience's own version (Kentico ships its own packages in lockstep), and the language mapping (`PluginHealth.LanguageMapping(culture, supertextCode)`).
+
+The site URL is `SUPERTEXT_SITE_URL` / `Supertext:SiteUrl`, else the administration request's address. `GET /supertext/ping` answers with Plugin Health's `PingResponse` while reports are on (404 otherwise); the controller is found by MVC's application part discovery in the customer's app. Nothing here may throw into a request. Plugin Health reads the dashboard address from the embedded `lib/supertext-plugin-health/config.json` (resource name ending in `PluginHealth.config.json`; the vendor script copies it).
+
+## Bundled SDK and Plugin Health
+
+`lib/supertext-sdk/` is a copy of the .NET Supertext SDK ([Supertext-API-SDK-Guide](https://github.com/Supertext/Supertext-API-SDK-Guide), `sdk/dotnet`) with its namespace changed to `Supertext.Kentico.Xperience.Translation.Sdk` (`.V1`, `.V2`, `.Files`), compiled into the package's assembly; `lib/supertext-plugin-health/` the same for Plugin Health ([Commando-Center-Supertext-Translation](https://github.com/Supertext/Commando-Center-Supertext-Translation) → `plugin-health/dotnet`), namespace `Supertext.Kentico.Xperience.Translation.PluginHealth`. Sites install only this package. Never edit the copies: fix them upstream, then
+
+```sh
+scripts/vendor-sdk.sh [commit-or-branch]            # or SDK_DIR=/path/to/clone scripts/vendor-sdk.sh
+scripts/vendor-plugin-health.sh [commit-or-branch]  # or PLUGIN_HEALTH_DIR=/path/to/clone …
+```
+
+run the tests and commit with a CHANGELOG entry. `COMMIT` and `VERSION` in each folder say what is bundled (SDK 0.8.0, Plugin Health 0.4.0).
+
+## Local setup and tests
+
+```sh
+dotnet build src/Supertext.Kentico.Xperience.Translation
+dotnet test tests/Supertext.Kentico.Xperience.Translation.Tests
+dotnet pack src/Supertext.Kentico.Xperience.Translation -c Release -o packages
+```
+
+Build against another Xperience version with `-p:KenticoVersion=31.11.0` (or `31.*`). The tests use a fake HTTP handler for Supertext's API and Plugin Health; they never call the live API.
+
+To try the package in an Xperience project, reference the local build (`dotnet add package Supertext.Kentico.Xperience.Translation --source ./packages`) in a project created with `dotnet new kentico-xperience-sample-mvc` (needs SQL Server and an Xperience license key).
+
+## Demo and end-to-end tests
+
+Not set up yet. Xperience by Kentico needs **SQL Server** and a **license key** even for development and CI. The plan, like the other plugins:
+
+- `demo/`: a Dancing Goat or empty Xperience project with this package, SQL Server (`mcr.microsoft.com/mssql/server`) as a Railway service, the license key as a Railway variable, demo accounts from `DEMO_ADMIN_*` / `DEMO_EDITOR_*` created on start, two or more content languages and sample content.
+- `.github/workflows/e2e.yml`: the demo in Docker in CI (license key and `SUPERTEXT_API_KEY_V2` as secrets), a headless browser that translates a content item and a page against the real Supertext API, and the docs screenshots.
+
+## CI, code quality and security checks
+
+- `ci.yml`: build and unit tests against Xperience 31.0.0 (the oldest supported) and the newest 31.x, pack, upload the `.nupkg` as an artifact.
+- `checks.yml`: actionlint and zizmor on every push and pull request, dependency review on pull requests.
+- `links.yml`: lychee on the docs, weekly and on docs changes; broken links open the issue "Broken links in the docs" (exclusions in `.lycheeignore`).
+- `security-scan.yml`: Semgrep (C#, secrets, OWASP, GitHub Actions), weekly and on code changes; `lib/` is excluded (scanned upstream).
+- `scorecard.yml`: OpenSSF Scorecard.
+- `support-triage.yml`: support requests from integrations.supertext.com arrive as issues labelled `support` and are triaged by Claude (answers in the sender's language, bug fixes as pull requests for review, feature requests labelled for Remy).
+- Dependabot: NuGet and GitHub Actions, weekly; `dependabot-merge.yml` merges minor and patch package updates once all other checks pass.
+- All actions pinned to commit SHAs; checkouts with `persist-credentials: false`; workflows default to `permissions: contents: read`.
+
+## Dependency updates
+
+- `Kentico.Xperience.Admin` is the **lowest supported Xperience version** (31.0.0), not "the latest": Dependabot ignores it (`.github/dependabot.yml`), and CI also builds against the newest 31.x. Raise it only when the package needs a newer API, and say so in the CHANGELOG (sites must update Xperience first). Move to 32.0.0 when Kentico ships the 2027 major.
+- `NuGetAuditMode` is `direct`: the Kentico packages bring their own dependencies (Magick.NET and others with advisories in 31.0.0), which sites update together with Xperience.
+- Minor and patch updates of the test packages and GitHub Actions: Dependabot, merged automatically (packages) or by hand (Actions).
+
+## Releasing
+
+1. Move the *Unreleased* entries in `CHANGELOG.md` into a new `## X.Y.Z — YYYY-MM-DD` section (keep an empty *Unreleased* above it).
+2. Set the same version in `<Version>` of `src/Supertext.Kentico.Xperience.Translation/Supertext.Kentico.Xperience.Translation.csproj` (the official version source; the settings page reads it from the assembly).
+3. Push to `main`. `release.yml` tags `vX.Y.Z` and creates the GitHub release (0.x as pre-releases). Never tag by hand.
+
+Publishing to nuget.org isn't automated yet (needs the Supertext NuGet account and trusted publishing, as in the SDK repo).
+
+## Known limitations and roadmap
+
+- Not yet run against a live Xperience installation: the admin page placement (the Supertext tab under `WebPageLayout` uses the standard edit template), settings key creation and the write path need the demo above to be verified.
+- Page Builder widgets (`ContentItemCommonDataVisualBuilderWidgets`) and linked content items aren't translated yet.
+- No *Export for translation* / *Import translation* (XLIFF/HTML) yet; the SDK's `TranslationFiles` is bundled already.
+- No Supertext Localization Review (review service) yet.
+- Translations run in the request; very large pages into many languages can take a minute. A background job with progress would be the next step.
+- Uses a few public types from Kentico's `*.Internal` namespaces (`IContentItemDataInfoRetriever`, `ReusableFieldSchemaUtils`, `IContentItemAssetPathProvider`, `IWebPageAclRolePermissionEvaluator`), the same AIRA uses; Kentico may change them in a refresh, which the CI build against the newest 31.x would catch.

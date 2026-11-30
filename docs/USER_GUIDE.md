@@ -1,0 +1,59 @@
+# User guide
+
+For editors. Administrators: see the [installation guide](INSTALLATION.md).
+
+> Screenshots follow once the package's demo installation runs.
+
+## Translate a content item or a page
+
+1. Open the item in **Content hub**, or the page in its **website channel**, in the language you want to translate **from** (the language selector at the top). The Supertext tab always translates the language version you have open.
+2. Open the **Supertext** tab.
+3. Under **Into**, choose the languages. The languages the item doesn't exist in yet are preselected.
+4. Leave **Overwrite existing language versions** off to create only the missing languages. Turn it on to replace the texts of existing language versions too.
+5. Click **Translate with Supertext**. A page with a few fields takes a few seconds per language; a long page takes longer. Stay on the page until the messages appear.
+
+You get one message per language:
+
+| Message | Meaning |
+| --- | --- |
+| *German: draft created (12 texts)* | A new German language version was created as a draft. |
+| *German: new draft with the translated texts* | The German version existed; its translated texts are now in a new draft. Its other fields didn't change. |
+| *German: skipped, because a language version already exists* | Overwrite was off. Turn it on to replace the texts. |
+| *German: not translated. …* | Supertext couldn't translate; the message says why (see [Errors](#errors)). Nothing was changed for that language. |
+| *German: … were longer than their field allows and were shortened* | Translations are often longer than the original. Check those fields in the draft. |
+
+## Review and publish
+
+Nothing is published automatically. Switch to the new language in the language selector, check the draft on the *Content* tab (and the *Page Builder* or *Preview* for pages), correct what needs correcting and publish it as usual, or send it through your workflow.
+
+For pages, Xperience creates the URL of a new language version from the translated page name. Check it on the *URLs* tab before publishing.
+
+## What is translated
+
+- The item's **name** (its display name in Content hub and the content tree).
+- Every **text**, **long text** and **rich text** field that has **Include in translation** turned on. That is the default; your developers can turn it off per field in the content type (the same switch Xperience's AIRA translation uses).
+- **Rich text** is translated with its formatting: bold, italics, links and lists stay where they belong.
+
+Not translated, but copied from the source language into a new language version as they are:
+
+- fields edited as code, code names, e-mail addresses, links, drop-downs, radio buttons, tags and dates,
+- numbers, dates, true/false fields, assets (files and images), linked content items and pages, taxonomies.
+
+Not handled yet:
+
+- **Linked content items** are not translated along with the item. Open each one (for example a teaser or a product referenced by the page) and translate it on its own Supertext tab.
+- **Page Builder widgets** are not translated yet. Pages built entirely with Page Builder get a translated name and fields, but their widgets keep the source texts.
+
+## Errors
+
+| Message | What to do |
+| --- | --- |
+| No Supertext API key is set | Ask your administrator to enter one (Configuration → Supertext Translation → Settings). |
+| Supertext rejected the API key | Ask your administrator to check the key. |
+| … isn't mapped to a Supertext language | Ask your administrator to choose a Supertext language for it (Configuration → Supertext Translation → Language mapping). |
+| Your Supertext account has no credit left | Ask your administrator to top up the Supertext account. |
+| Supertext can't be reached right now / too many requests | Try again in a minute. |
+| Translated, but Xperience couldn't save the draft | The item may be locked by someone else, or in a workflow step you may not edit. |
+| This item has no texts to translate | The item has no text fields, or they all have *Include in translation* off. |
+| This item doesn't exist in … yet | Switch to a language the item exists in and translate from there. |
+| You may not edit this item | You need the *Update* permission for the item. |

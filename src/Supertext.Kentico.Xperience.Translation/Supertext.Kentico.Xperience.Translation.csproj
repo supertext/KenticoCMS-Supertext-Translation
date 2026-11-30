@@ -1,0 +1,59 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>disable</Nullable>
+    <!-- The bundled SDK and Plugin Health use nullable annotations; this package doesn't enable nullable checks. -->
+    <NoWarn>$(NoWarn);CS8632</NoWarn>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>Supertext.Kentico.Xperience.Translation</RootNamespace>
+    <Version>0.1.0</Version>
+    <PackageId>Supertext.Kentico.Xperience.Translation</PackageId>
+    <Title>Supertext Translation for Xperience by Kentico</Title>
+    <Authors>Supertext AG</Authors>
+    <Company>Supertext AG</Company>
+    <Description>Translate Xperience by Kentico content items and web pages into other languages with Supertext AI translation, right from the administration.</Description>
+    <PackageTags>Kentico;Xperience;XbyK;translation;localization;Supertext</PackageTags>
+    <PackageProjectUrl>https://github.com/Supertext/KenticoCMS-Supertext-Translation</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/Supertext/KenticoCMS-Supertext-Translation</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591;CS1573</NoWarn>
+    <!-- Audit only our own references: the Kentico packages bring their own dependencies, which sites update with Xperience (and Dependabot watches). -->
+    <NuGetAuditMode>direct</NuGetAuditMode>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- The oldest Xperience by Kentico version the package supports (any newer 31.x works too; CI also builds against the latest). -->
+    <PackageReference Include="Kentico.Xperience.Admin" Version="$(KenticoVersion)" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <KenticoVersion Condition="'$(KenticoVersion)' == ''">31.0.0</KenticoVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <AssemblyAttribute Include="CMS.AssemblyDiscoverableAttribute" />
+    <InternalsVisibleTo Include="Supertext.Kentico.Xperience.Translation.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- The Supertext SDK, bundled (namespace Supertext.Kentico.Xperience.Translation.Sdk, .Sdk.V1 and .Sdk.V2): see lib/supertext-sdk/README.md -->
+    <Compile Include="../../lib/supertext-sdk/src/**/*.cs" Link="Sdk/%(RecursiveDir)%(Filename)%(Extension)" />
+    <!-- Supertext Plugin Health, bundled (namespace Supertext.Kentico.Xperience.Translation.PluginHealth): see lib/supertext-plugin-health/README.md -->
+    <Compile Include="../../lib/supertext-plugin-health/src/**/*.cs" Link="PluginHealth/%(RecursiveDir)%(Filename)%(Extension)" />
+    <!-- Plugin Health reads the dashboard address from this resource (its name must end with PluginHealth.config.json). -->
+    <EmbeddedResource Include="../../lib/supertext-plugin-health/config.json" LogicalName="Supertext.Kentico.Xperience.Translation.PluginHealth.config.json" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="../../README.md" Pack="true" PackagePath="/" />
+  </ItemGroup>
+
+</Project>

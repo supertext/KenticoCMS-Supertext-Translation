@@ -1,0 +1,15 @@
+# Changelog
+
+All notable changes to Supertext Translation for Xperience by Kentico. Format: one section per release, newest first; changes not yet released go under *Unreleased*.
+
+## Unreleased
+
+### Added
+
+- First version of the NuGet package `Supertext.Kentico.Xperience.Translation` for Xperience by Kentico 31 (.NET 10).
+- **Supertext tab** on content items (Content hub) and web pages: translates the open language version into the chosen languages with Supertext's API v2. New language versions are created as drafts (other fields and assets copied from the source); with *Overwrite existing language versions*, existing versions get a new draft with the translated texts. Nothing is published.
+- Translates the display name and text, long text and rich text fields with *Include in translation* on; skips code, code names, e-mail, links, drop-downs, tags and dates. Rich text keeps its formatting and links. Plain-text translations longer than their field are shortened at a word boundary, and the editor is told.
+- **Configuration → Supertext Translation**: *Settings* (API v2 key, encrypted, or `SUPERTEXT_API_KEY` / `Supertext:ApiKey`; form of address; version reports; version with release link; *Check API key*; *Send configuration to Supertext*) and *Language mapping* (a Supertext language per content language, suggestion preselected).
+- Version reports, API key check and `GET /supertext/ping` through the bundled Supertext Plugin Health 0.4.0.
+- UI in English, German, French and Italian.
+- Bundled Supertext SDK 0.8.0 (API v2 client) and Plugin Health 0.4.0.

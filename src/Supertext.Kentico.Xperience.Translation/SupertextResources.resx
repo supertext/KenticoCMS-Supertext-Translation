@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- UI texts of Supertext Translation (English). Keys and placeholders match SupertextResources.resx; checked by LocalizationTests. -->
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="supertext.app.name" xml:space="preserve"><value>Supertext Translation</value></data>
+  <data name="supertext.error.authentication" xml:space="preserve"><value>Supertext rejected the API key. Check that you copied the whole key, or generate a new one at &lt;a href="{0}" target="_blank" rel="noopener"&gt;supertext.com → Integrations → API&lt;/a&gt; (requires the Admin role). No Supertext account yet? Create one at &lt;a href="{1}" target="_blank" rel="noopener"&gt;supertext.com&lt;/a&gt;.</value></data>
+  <data name="supertext.error.insufficientcredit" xml:space="preserve"><value>Your Supertext account has no credit left. Please top it up on supertext.com.</value></data>
+  <data name="supertext.error.invalidrequest" xml:space="preserve"><value>Supertext doesn’t offer this language pair or option ({0}). Check the language mapping.</value></data>
+  <data name="supertext.error.missingapikey" xml:space="preserve"><value>No Supertext API key is set. An administrator can enter it in Configuration → Supertext Translation → Settings. No Supertext account yet? Create one at &lt;a href="{1}" target="_blank" rel="noopener"&gt;supertext.com&lt;/a&gt;. Generate your API key at &lt;a href="{0}" target="_blank" rel="noopener"&gt;supertext.com → Integrations → API&lt;/a&gt; (requires the Admin role).</value></data>
+  <data name="supertext.error.other" xml:space="preserve"><value>Supertext couldn’t translate the texts ({0}).</value></data>
+  <data name="supertext.error.toolarge" xml:space="preserve"><value>The texts are too long for one translation. Please split the content.</value></data>
+  <data name="supertext.error.toomanyrequests" xml:space="preserve"><value>Supertext is receiving too many requests right now. Please try again in a minute.</value></data>
+  <data name="supertext.error.unexpected" xml:space="preserve"><value>An unexpected error occurred ({0}). Details are in the event log.</value></data>
+  <data name="supertext.error.unreachable" xml:space="preserve"><value>Supertext can’t be reached right now. Please try again later.</value></data>
+  <data name="supertext.error.unsupportedlanguage" xml:space="preserve"><value>{0} isn’t mapped to a Supertext language. An administrator can choose one in Configuration → Supertext Translation → Language mapping.</value></data>
+  <data name="supertext.keycheck.checkedat" xml:space="preserve"><value>(checked {0})</value></data>
+  <data name="supertext.keycheck.error" xml:space="preserve"><value>The API key couldn’t be checked: Supertext answered with an error ({0}). Please check again later.</value></data>
+  <data name="supertext.keycheck.invalid" xml:space="preserve"><value>Supertext rejected the API key. Check that you copied the whole key, or generate a new one at &lt;a href="{0}" target="_blank" rel="noopener"&gt;supertext.com → Integrations → API&lt;/a&gt; (requires the Admin role). No Supertext account yet? Create one at &lt;a href="{1}" target="_blank" rel="noopener"&gt;supertext.com&lt;/a&gt;.</value></data>
+  <data name="supertext.keycheck.missing" xml:space="preserve"><value>No API key is set yet. No Supertext account yet? Create one at &lt;a href="{1}" target="_blank" rel="noopener"&gt;supertext.com&lt;/a&gt;. Generate your API key at &lt;a href="{0}" target="_blank" rel="noopener"&gt;supertext.com → Integrations → API&lt;/a&gt; (requires the Admin role).</value></data>
+  <data name="supertext.keycheck.none" xml:space="preserve"><value>The API key hasn’t been checked yet.</value></data>
+  <data name="supertext.keycheck.ok" xml:space="preserve"><value>API key checked: the connection to Supertext works.</value></data>
+  <data name="supertext.keycheck.unreachable" xml:space="preserve"><value>The API key couldn’t be checked because Supertext can’t be reached. Please check again later.</value></data>
+  <data name="supertext.languages.choose" xml:space="preserve"><value>Please choose</value></data>
+  <data name="supertext.languages.column.culture" xml:space="preserve"><value>Culture</value></data>
+  <data name="supertext.languages.column.language" xml:space="preserve"><value>Language</value></data>
+  <data name="supertext.languages.column.name" xml:space="preserve"><value>Code name</value></data>
+  <data name="supertext.languages.column.target" xml:space="preserve"><value>Supertext language</value></data>
+  <data name="supertext.languages.edit" xml:space="preserve"><value>Supertext language</value></data>
+  <data name="supertext.languages.explanation" xml:space="preserve"><value>Each content language is translated into the Supertext language shown here. Without your choice, the language whose code matches is used, or the obvious default (German → German (Germany), English → English (USA)). Languages marked “Please choose” can’t be translated until you pick one, for example for Swiss German or for English (Ireland).</value></data>
+  <data name="supertext.languages.inuse.label" xml:space="preserve"><value>Used for translations</value></data>
+  <data name="supertext.languages.page" xml:space="preserve"><value>Language mapping</value></data>
+  <data name="supertext.languages.saved" xml:space="preserve"><value>Language mapping saved.</value></data>
+  <data name="supertext.languages.target.explanation" xml:space="preserve"><value>The Supertext language this content language is translated into. Leave it on the suggestion unless you need another variant (for example German (Switzerland) or Swiss German).</value></data>
+  <data name="supertext.languages.target.label" xml:space="preserve"><value>Translate into</value></data>
+  <data name="supertext.languages.target.suggested" xml:space="preserve"><value>Suggested language</value></data>
+  <data name="supertext.settings.apikey.environment" xml:space="preserve"><value>The API key comes from the environment (SUPERTEXT_API_KEY or Supertext:ApiKey in the configuration) and is used instead of a key entered here.</value></data>
+  <data name="supertext.settings.apikey.explanation" xml:space="preserve"><value>Your Supertext API v2 key (st_live_…). Leave the field empty to keep the stored key. No Supertext account yet? Create one at &lt;a href="https://www.supertext.com/person/en/account/signin" target="_blank" rel="noopener"&gt;supertext.com&lt;/a&gt;. Generate your API key at &lt;a href="https://www.supertext.com/en/integrations/api" target="_blank" rel="noopener"&gt;supertext.com → Integrations → API&lt;/a&gt; (requires the Admin role).</value></data>
+  <data name="supertext.settings.apikey.label" xml:space="preserve"><value>API key</value></data>
+  <data name="supertext.settings.apikey.stored" xml:space="preserve"><value>An API key is stored. Enter a new one only to replace it.</value></data>
+  <data name="supertext.settings.checkkey" xml:space="preserve"><value>Check API key</value></data>
+  <data name="supertext.settings.forbidden" xml:space="preserve"><value>You may not change these settings.</value></data>
+  <data name="supertext.settings.page" xml:space="preserve"><value>Settings</value></data>
+  <data name="supertext.settings.politeness.default" xml:space="preserve"><value>Supertext’s default</value></data>
+  <data name="supertext.settings.politeness.explanation" xml:space="preserve"><value>For languages with a formal and an informal form. English, Swiss German, Romansh, Albanian and Serbian always use Supertext’s default.</value></data>
+  <data name="supertext.settings.politeness.label" xml:space="preserve"><value>Form of address</value></data>
+  <data name="supertext.settings.politeness.less" xml:space="preserve"><value>Informal (du, tu, tu)</value></data>
+  <data name="supertext.settings.politeness.more" xml:space="preserve"><value>Formal (Sie, vous, Lei)</value></data>
+  <data name="supertext.settings.reports.explanation" xml:space="preserve"><value>Sends the versions of this package, Xperience and .NET, the installation’s address and whether the API key works to Supertext, so Supertext can tell you about updates and problems. No content and no API key are sent. SUPERTEXT_VERSION_REPORTS=0 in the environment turns it off.</value></data>
+  <data name="supertext.settings.reports.forcedoff" xml:space="preserve"><value>Version reports are turned off by SUPERTEXT_VERSION_REPORTS in the environment.</value></data>
+  <data name="supertext.settings.reports.forcedon" xml:space="preserve"><value>Version reports are turned on by SUPERTEXT_VERSION_REPORTS in the environment.</value></data>
+  <data name="supertext.settings.reports.label" xml:space="preserve"><value>Send version information to Supertext</value></data>
+  <data name="supertext.settings.save" xml:space="preserve"><value>Save</value></data>
+  <data name="supertext.settings.saved" xml:space="preserve"><value>Settings saved.</value></data>
+  <data name="supertext.settings.sendconfig" xml:space="preserve"><value>Send configuration to Supertext</value></data>
+  <data name="supertext.settings.sendconfig.failed" xml:space="preserve"><value>The configuration couldn’t be sent. Please try again later.</value></data>
+  <data name="supertext.settings.sendconfig.off" xml:space="preserve"><value>Version reports are off, so nothing was sent.</value></data>
+  <data name="supertext.settings.sendconfig.sent" xml:space="preserve"><value>Configuration sent to Supertext.</value></data>
+  <data name="supertext.settings.version.label" xml:space="preserve"><value>Version</value></data>
+  <data name="supertext.settings.version.release" xml:space="preserve"><value>Supertext Translation {0}: &lt;a href="{1}" target="_blank" rel="noopener"&gt;what’s new&lt;/a&gt;.</value></data>
+  <data name="supertext.tab.name" xml:space="preserve"><value>Supertext</value></data>
+  <data name="supertext.translate.created" xml:space="preserve"><value>{0}: draft created ({1} texts). Review and publish it when it’s ready.</value></data>
+  <data name="supertext.translate.failed" xml:space="preserve"><value>{0}: not translated. {1}</value></data>
+  <data name="supertext.translate.folder" xml:space="preserve"><value>Folders and the website root have no texts to translate.</value></data>
+  <data name="supertext.translate.forbidden" xml:space="preserve"><value>You may not edit this item.</value></data>
+  <data name="supertext.translate.headline" xml:space="preserve"><value>Translate with Supertext</value></data>
+  <data name="supertext.translate.intro" xml:space="preserve"><value>Translates this language version into the languages you choose. Each language gets a draft that you review and publish as usual; nothing is published automatically.</value></data>
+  <data name="supertext.translate.nolanguages" xml:space="preserve"><value>Choose at least one language.</value></data>
+  <data name="supertext.translate.notfound" xml:space="preserve"><value>This item or language couldn’t be found.</value></data>
+  <data name="supertext.translate.notinlanguage" xml:space="preserve"><value>This item doesn’t exist in {0} yet. Open it in a language it exists in and translate from there.</value></data>
+  <data name="supertext.translate.notranslatable" xml:space="preserve"><value>This item has no texts to translate. Only text, long text and rich text fields with “Include in translation” turned on are translated.</value></data>
+  <data name="supertext.translate.notsaved" xml:space="preserve"><value>{0}: translated, but Xperience couldn’t save the draft (for example because the item is locked or in a workflow step you may not edit). Details are in the event log.</value></data>
+  <data name="supertext.translate.overwrite.explanation" xml:space="preserve"><value>Without this, languages that already have a version are skipped. With it, their translated texts are replaced in a new draft; all other fields stay as they are.</value></data>
+  <data name="supertext.translate.overwrite.label" xml:space="preserve"><value>Overwrite existing language versions</value></data>
+  <data name="supertext.translate.shortened" xml:space="preserve"><value>{0}: {1} text(s) were longer than their field allows and were shortened. Please check them.</value></data>
+  <data name="supertext.translate.skipped" xml:space="preserve"><value>{0}: skipped, because a language version already exists. Choose “Overwrite existing language versions” to replace its texts.</value></data>
+  <data name="supertext.translate.source.label" xml:space="preserve"><value>Translate from</value></data>
+  <data name="supertext.translate.submit" xml:space="preserve"><value>Translate with Supertext</value></data>
+  <data name="supertext.translate.targets.explanation" xml:space="preserve"><value>Preselected: the languages this item doesn’t exist in yet.</value></data>
+  <data name="supertext.translate.targets.label" xml:space="preserve"><value>Into</value></data>
+  <data name="supertext.translate.updated" xml:space="preserve"><value>{0}: new draft with the translated texts ({1} texts). Review and publish it when it’s ready.</value></data>
+</root>
