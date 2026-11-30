@@ -11,7 +11,7 @@
     <KenticoVersion Condition="'$(KenticoVersion)' == ''">31.*</KenticoVersion>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="System.Reflection.MetadataLoadContext" Version="10.0.0" />
+    <PackageReference Include="System.Reflection.MetadataLoadContext" Version="10.0.15" />
     <PackageReference Include="Kentico.Xperience.Admin" Version="$(KenticoVersion)" />
     <PackageReference Include="Kentico.Xperience.WebApp" Version="$(KenticoVersion)" />
   </ItemGroup>
