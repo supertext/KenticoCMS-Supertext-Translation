@@ -129,7 +129,7 @@ internal sealed class DemoSetupModule() : Module("SupertextDemo.DemoSetup")
         if (existing is not null && !existing.UserIsPendingRegistration)
         {
             var matches = await userManager.CheckPasswordAsync(new AdminApplicationUser(existing), password);
-            Console.WriteLine($"supertext-demo: {prefix} account exists (user name: the {prefix}_EMAIL address); {prefix}_PASSWORD " +
+            Console.WriteLine($"supertext-demo: {prefix} account exists (user name {existing.UserName}); {prefix}_PASSWORD " +
                 (matches ? "signs in." : "does NOT match its password: the account keeps the password it was created with."));
             return;
         }
@@ -175,6 +175,11 @@ internal sealed class DemoSetupModule() : Module("SupertextDemo.DemoSetup")
                     userRoles.Set(new UserRoleInfo { UserID = info.UserID, RoleID = role.RoleID });
                 }
             }
+        }
+        if (!string.Equals(info.UserName, email, StringComparison.OrdinalIgnoreCase))
+        {
+            // Xperience turns characters it doesn't allow in user names (such as + in an address) into _.
+            Console.WriteLine($"supertext-demo: {prefix} signs in with the user name {info.UserName} (not the {prefix}_EMAIL address).");
         }
         var signsIn = await userManager.CheckPasswordAsync(new AdminApplicationUser(info), password);
         Console.WriteLine($"supertext-demo: {prefix} account {(existing is null ? "created" : "completed (it was an unfinished invitation)")} (role {roleName}); {prefix}_PASSWORD " +
