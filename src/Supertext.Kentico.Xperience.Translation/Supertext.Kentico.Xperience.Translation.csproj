@@ -12,7 +12,7 @@
     <Title>Supertext Translation for Xperience by Kentico</Title>
     <Authors>Supertext AG</Authors>
     <Company>Supertext AG</Company>
-    <Description>Translate Xperience by Kentico content items and web pages into other languages with Supertext AI translation, right from the administration.</Description>
+    <Description>Translate Xperience by Kentico content into 32 languages with Supertext AI and human translation, right from the administration panel.</Description>
     <PackageTags>Kentico;Xperience;XbyK;translation;localization;Supertext</PackageTags>
     <PackageProjectUrl>https://github.com/Supertext/KenticoCMS-Supertext-Translation</PackageProjectUrl>
     <RepositoryUrl>https://github.com/Supertext/KenticoCMS-Supertext-Translation</RepositoryUrl>

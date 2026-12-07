@@ -6,7 +6,7 @@ All notable changes to Supertext Translation for Xperience by Kentico. Format: o
 
 ### Changed
 
-- The package's page on nuget.org shows only this plugin's description, install command and guides, without the list of all Supertext plugins.
+- The package's page on nuget.org shows only this plugin's description, install command and guides, without the list of all Supertext plugins. New package description: "Translate Xperience by Kentico content into 32 languages with Supertext AI and human translation, right from the administration panel."
 
 ### Added
 
