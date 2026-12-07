@@ -1,6 +1,6 @@
 # Supertext Translation for Xperience by Kentico
 
-Translate Xperience by Kentico content items and web pages into other languages with [Supertext](https://www.supertext.com) AI translation, right from the administration.
+Translate Xperience by Kentico content into 32 languages with [Supertext](https://www.supertext.com) AI and human translation, right from the administration panel.
 
 > **1.0.0**, tested in a live Xperience by Kentico 31.11 installation; built against 31.0 and checked against the newest 31.x. Install it from [NuGet](https://www.nuget.org/packages/Supertext.Kentico.Xperience.Translation). See the [CHANGELOG](https://github.com/Supertext/KenticoCMS-Supertext-Translation/blob/main/CHANGELOG.md).
 
