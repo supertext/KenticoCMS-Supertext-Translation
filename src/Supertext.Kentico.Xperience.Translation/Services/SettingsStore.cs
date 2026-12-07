@@ -112,6 +112,30 @@ public sealed class SettingsStore(
         }
     }
 
+    /// <summary>The reviewed-translation webhook's secret (<c>whsec_…</c>) → encrypted for storage; null for blank.</summary>
+    public string ProtectWebhookSecret(string secret)
+        => string.IsNullOrWhiteSpace(secret) ? null : dataProtectionProvider.CreateProtector(WebhookSecretPurpose).Protect(secret.Trim());
+
+    /// <summary>The webhook secret decrypted; empty if none or if it can't be decrypted (then the next order registers a new webhook).</summary>
+    public string UnprotectWebhookSecret(string protectedSecret)
+    {
+        if (string.IsNullOrWhiteSpace(protectedSecret))
+        {
+            return string.Empty;
+        }
+        try
+        {
+            return dataProtectionProvider.CreateProtector(WebhookSecretPurpose).Unprotect(protectedSecret);
+        }
+        catch (Exception)
+        {
+            return string.Empty;
+        }
+    }
+
+    /// <summary>The data protection purpose of the webhook secret.</summary>
+    public const string WebhookSecretPurpose = "Supertext.Kentico.Xperience.Translation.ReviewWebhook";
+
     /// <summary>The key in effect: the environment/configuration, else the stored one (empty if none).</summary>
     public string ApiKeyInEffect(SupertextSettings settings)
         => SupertextApi.NormalizeApiKey(FirstNonEmpty(ApiKeyFromEnvironment, Unprotect(settings?.ProtectedApiKey)));

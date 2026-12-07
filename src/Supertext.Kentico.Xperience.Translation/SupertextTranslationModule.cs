@@ -21,7 +21,7 @@ namespace Supertext.Kentico.Xperience.Translation;
 
 /// <summary>
 /// Registers the package with Xperience: its services (no change to <c>Program.cs</c> needed) and, on start,
-/// the hidden settings key. The administration pages register themselves with their <c>UIPage</c> attributes.
+/// the hidden settings key and the reviewed-translation table. The administration pages register themselves with their <c>UIPage</c> attributes.
 /// </summary>
 internal sealed class SupertextTranslationModule() : Module("Supertext.Kentico.Xperience.Translation")
 {
@@ -35,7 +35,19 @@ internal sealed class SupertextTranslationModule() : Module("Supertext.Kentico.X
     {
         base.OnInit(parameters);
         var services = parameters.Services;
-        ApplicationEvents.Initialized.Execute += (_, _) => services.GetRequiredService<SettingsStore>().EnsureKey();
+        ApplicationEvents.Initialized.Execute += (_, _) =>
+        {
+            services.GetRequiredService<SettingsStore>().EnsureKey();
+            try
+            {
+                // The table for reviewed translations (Supertext_Review); created or extended on every start.
+                services.GetRequiredService<Reviews.ReviewsInstaller>().Install();
+            }
+            catch (Exception e)
+            {
+                services.GetRequiredService<IEventLogService>().LogException(nameof(SupertextTranslationModule), "INSTALL", e);
+            }
+        };
     }
 }
 

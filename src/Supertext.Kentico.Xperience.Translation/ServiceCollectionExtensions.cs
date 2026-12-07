@@ -17,6 +17,11 @@ public static class ServiceCollectionExtensions
         services.TryAddSingleton<SupertextReporting>();
         services.TryAddScoped<ContentTranslator>();
         services.TryAddScoped<TaxonomyTranslator>();
+        services.TryAddScoped<Reviews.ReviewService>();
+        services.TryAddScoped<Admin.ItemAccess>();
+        services.TryAddScoped<Admin.ReviewOrderFlow>();
+        services.TryAddSingleton<Reviews.ReviewsInstaller>();
+        services.AddMemoryCache();
         return services;
     }
 }

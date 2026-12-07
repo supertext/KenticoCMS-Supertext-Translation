@@ -192,8 +192,7 @@ public sealed class ContentItemSupertextTab(
     SettingsStore store,
     ContentTranslator translator,
     IInfoProvider<ContentItemLanguageMetadataInfo> languageMetadataProvider,
-    IInfoProvider<ContentItemInfo> contentItemProvider,
-    IWorkspacePermissionEvaluator workspacePermissionEvaluator)
+    ItemAccess access)
     : TranslateTabBase(formItemCollectionProvider, formDataBinder, userAccessor, languages, store, translator, languageMetadataProvider)
 {
     [PageParameter(typeof(IntPageModelBinder), typeof(ContentItemEditSection))]
@@ -204,12 +203,7 @@ public sealed class ContentItemSupertextTab(
 
     protected override Task<TabContext> GetContextAsync() => Task.FromResult(new TabContext(ItemID, LanguageName, null));
 
-    protected override async Task<bool> CanUpdateAsync(TabContext context, int userId)
-    {
-        var item = await contentItemProvider.GetAsync(context.ContentItemId);
-        return item is not null
-            && (await workspacePermissionEvaluator.Evaluate(SystemPermissions.UPDATE, typeof(ContentHubApplication), item.ContentItemWorkspaceID)).Succeeded;
-    }
+    protected override Task<bool> CanUpdateAsync(TabContext context, int userId) => access.CanUpdateAsync(context, userId);
 }
 
 /// <summary>A website channel → a page → <b>Supertext</b>.</summary>
@@ -222,26 +216,47 @@ public sealed class WebPageSupertextTab(
     SettingsStore store,
     ContentTranslator translator,
     IInfoProvider<ContentItemLanguageMetadataInfo> languageMetadataProvider,
-    IInfoProvider<WebPageItemInfo> webPageItemProvider,
-    IInfoProvider<UserInfo> userProvider,
-    IInfoProvider<UserRoleInfo> userRoleProvider,
-    IWebPageAclRolePermissionEvaluator aclEvaluator)
+    ItemAccess access)
     : TranslateTabBase(formItemCollectionProvider, formDataBinder, userAccessor, languages, store, translator, languageMetadataProvider)
 {
     [PageParameter(typeof(WebPageUrlIdentifierPageModelBinder), typeof(WebPageLayout))]
     public WebPageUrlIdentifier WebPageIdentifier { get; set; }
 
-    protected override async Task<TabContext> GetContextAsync()
+    protected override Task<TabContext> GetContextAsync() => access.WebPageContextAsync(WebPageIdentifier);
+
+    protected override Task<bool> CanUpdateAsync(TabContext context, int userId) => access.CanUpdateAsync(context, userId);
+}
+
+/// <summary>Which item a Supertext tab is open for, and whether the user may change it (shared by the AI and the review tab).</summary>
+public sealed class ItemAccess(
+    IInfoProvider<ContentItemInfo> contentItemProvider,
+    IWorkspacePermissionEvaluator workspacePermissionEvaluator,
+    IInfoProvider<WebPageItemInfo> webPageItemProvider,
+    IInfoProvider<UserInfo> userProvider,
+    IInfoProvider<UserRoleInfo> userRoleProvider,
+    IWebPageAclRolePermissionEvaluator aclEvaluator)
+{
+    /// <summary>The page a web page tab is open for.</summary>
+    public async Task<TabContext> WebPageContextAsync(WebPageUrlIdentifier identifier)
     {
-        var page = await webPageItemProvider.GetAsync(WebPageIdentifier.WebPageItemID);
+        var page = await webPageItemProvider.GetAsync(identifier.WebPageItemID);
         return page is null
             ? null
-            : new TabContext(page.WebPageItemContentItemID, WebPageIdentifier.LanguageName, new WebPageRef(page.WebPageItemID, page.WebPageItemWebsiteChannelID));
+            : new TabContext(page.WebPageItemContentItemID, identifier.LanguageName, new WebPageRef(page.WebPageItemID, page.WebPageItemWebsiteChannelID));
     }
 
-    /// <summary>Page-level permissions (ACL): an administrator, or a role with <i>Update</i> on this page.</summary>
-    protected override async Task<bool> CanUpdateAsync(TabContext context, int userId)
+    /// <summary>
+    /// Content hub: <i>Update</i> in the item's workspace. Web pages: an administrator, or a role with <i>Update</i> on
+    /// the page (page-level permissions).
+    /// </summary>
+    public async Task<bool> CanUpdateAsync(TabContext context, int userId)
     {
+        if (context.WebPage is null)
+        {
+            var item = await contentItemProvider.GetAsync(context.ContentItemId);
+            return item is not null
+                && (await workspacePermissionEvaluator.Evaluate(SystemPermissions.UPDATE, typeof(ContentHubApplication), item.ContentItemWorkspaceID)).Succeeded;
+        }
         var user = (await userProvider.Get().WhereEquals(nameof(UserInfo.UserID), userId).TopN(1).GetEnumerableTypedResultAsync()).FirstOrDefault();
         if (user is null)
         {

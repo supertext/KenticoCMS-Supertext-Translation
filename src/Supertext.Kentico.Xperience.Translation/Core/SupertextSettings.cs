@@ -33,6 +33,18 @@ public sealed class SupertextSettings
     /// <summary>Supertext Plugin Health's reporter state (what was reported last, the latest key check) as JSON. Never contains the key.</summary>
     public string ReporterState { get; set; }
 
+    /// <summary>The reviewed-translation webhook registered at Supertext (its id), or null.</summary>
+    public string ReviewWebhookId { get; set; }
+
+    /// <summary>The address the webhook calls.</summary>
+    public string ReviewWebhookUrl { get; set; }
+
+    /// <summary><see cref="ReviewLogic.KeyTag"/> of the API key the webhook was registered with (never the key).</summary>
+    public string ReviewWebhookKeyTag { get; set; }
+
+    /// <summary>The webhook's secret, encrypted (<c>Services/SettingsStore</c>).</summary>
+    public string ProtectedReviewWebhookSecret { get; set; }
+
     /// <summary>The politeness value as stored, or "default" for anything unknown.</summary>
     [JsonIgnore]
     public string PolitenessOrDefault => Politeness is "more" or "less" ? Politeness : "default";

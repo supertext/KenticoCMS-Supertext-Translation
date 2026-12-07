@@ -5,6 +5,7 @@ Translate Xperience by Kentico content into 32 languages with [Supertext](https:
 > **1.0.0**, tested in a live Xperience by Kentico 31.11 installation; built against 31.0 and checked against the newest 31.x. Install it from [NuGet](https://www.nuget.org/packages/Supertext.Kentico.Xperience.Translation). See the [CHANGELOG](https://github.com/Supertext/KenticoCMS-Supertext-Translation/blob/main/CHANGELOG.md).
 
 - **A Supertext tab** on every content item in Content hub and every page in a website channel: choose the languages and click *Translate with Supertext*. Each language gets a **draft** language version to review and publish; nothing is published automatically.
+- **Reviewed translation:** an AI translation checked by a Supertext linguist (Verification, or Optimisation with your briefing), with the price shown before you order, for one item or up to 50 at once (one order per language). Delivered texts arrive as drafts.
 - **Tag names:** a Supertext page in every taxonomy translates the tags' titles and descriptions into your languages, so tags show in the item's language.
 - **Overwrite** existing language versions when you want: their translated texts go into a new draft, all other fields stay as they are.
 - Translates the display name and every text, long text and rich text field that has **Include in translation** turned on (the same switch Xperience's own AIRA translation uses). Formatting and links in rich text stay intact.

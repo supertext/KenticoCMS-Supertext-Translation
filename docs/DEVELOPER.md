@@ -19,6 +19,7 @@ src/Supertext.Kentico.Xperience.Translation/
     LanguageMapping.cs            content languages → Supertext codes
     TranslatableFields.cs         which fields are sent, segments, display name, field sizes
     TaxonomyTexts.cs              which taxonomy and tag texts are sent, title length
+    ReviewLogic.cs                reviewed translation: files, quotes, signature, webhook address, briefing
     SupertextApi.cs               the SDK's API v2 client: key, endpoint, translate, error codes
     Messages.cs                   error/key-check → resource key; HTML → plain text for notifications
     SupertextSettings.cs          settings JSON
@@ -31,8 +32,12 @@ src/Supertext.Kentico.Xperience.Translation/
     TaxonomyTranslator.cs         taxonomy and tag titles/descriptions → their per-language metadata
     SupertextReporting.cs         runs the reporter, stores its state
     XperienceCompat.cs            calls whose signature differs between 31.x refreshes
+  Reviews/                        reviewed translation (Supertext's fused file service)
+    SupertextReviewInfo.cs        table Supertext_Review (object type supertexttranslation.review)
+    ReviewsInstaller.cs           creates/extends the module and the table on start
+    ReviewService.cs              quote, order, webhook registration, status, write-back
   Admin/                          administration pages, form option providers, page parameter binder
-  Controllers/PingController.cs
+  Controllers/                    PingController (GET supertext/ping), ReviewWebhookController (POST supertext/reviews/webhook)
 lib/supertext-sdk/                bundled Supertext SDK (do not edit)
 lib/supertext-plugin-health/      bundled Supertext Plugin Health (do not edit)
 tests/                            xUnit v3 tests (Core, resources)
@@ -65,6 +70,40 @@ Configuration → Taxonomies → a taxonomy → **Supertext** (`Admin/TaxonomySu
 3. writes the translations into the metadata (titles one line, at most 200 characters like the edit form) and saves the taxonomy and each changed tag with `IInfoProvider<…>.Set`. Other languages' translations are kept. Tags have no drafts, so this is live at once.
 
 The page preselects the languages in which the taxonomy or a tag has no title yet.
+
+## Reviewed translation
+
+An AI translation checked by a Supertext linguist: Supertext's "fused" file service on API v2 (`translate/fused/file`, `…/quote`, `…/{id}/status`, `…/{id}/translation`) through the bundled SDK's `V2.SupertextClient` (`QuoteFusedFileAsync`, `OrderFusedFileAsync`, `GetFusedFileStatusAsync`, `DownloadFusedFileAsync`, `CreateWebhookAsync`, `Webhooks.Verify`). Same workspace key as the AI translation; no separate permission (decision, December 2026): anyone who may change the item may order.
+
+```
+Supertext review tab (ContentItemReviewTab / WebPageReviewTab)        Reviewed translations → Order for several items (ReviewBulkOrder)
+   │  ReviewOrderFlow.SubmitAsync: same signature (items, source, targets, service) as the user's pending quote? → order, else quote
+   ▼
+ReviewService.QuoteAsync: per item ContentTranslator.PrepareAsync (texts with Include in translation, display name);
+   per target language: one HTML translation file (SDK TranslationFiles.ExportHtml) with every item's segments,
+   keys "<contentItemId>.<key>", reference "supertext-order:<guid>:<source>:<target>" → QuoteFusedFile
+   → ReviewQuoteResult in IMemoryCache (1 h; the user's latest quote too)
+ReviewService.PlaceAsync (second click): per language OrderFusedFile with the same file built again → one
+   Supertext_Review row per item and language (TranslationID shared, OrderGuid shared, price and words on the first row)
+   → EnsureWebhookAsync (public https only)
+Supertext → POST supertext/reviews/webhook (signed) → HandleWebhookAsync → CheckOrderAsync(translation_id)
+Update status (tab, history list) ───────────────────────────────────→ CheckOrderAsync
+   status failed → rows failed (Supertext's reason); completed → DownloadFusedFile → ReviewLogic.ReadFile (reference
+   checked) → per row: PrepareAsync again → ReviewLogic.ImportItem (SDK ImportTranslations with this item's keys only)
+   → ContentTranslator.WriteAsync (new language version or new draft, like the AI translation) → status written
+```
+
+Decisions (modelled on the Craft CMS plugin):
+
+- **One file per language, several items in it:** Supertext charges a minimum per order, so the bulk order sends one file per language with all items (at most `ReviewLogic.MaxItems` = 50); a single item is an order of one. The file keeps markup and keys, so the write-back is the SDK's import: HTML may only use the source's tags and attributes; texts it leaves out (`invalid_markup`, `missing`, `untranslated`) are counted in the row's note.
+- **Two clicks:** the first click quotes (nothing is ordered); the same click again within an hour with the same items, languages and service orders. The price depends on whether there is a briefing, not on its text, so the final briefing is taken at the second click.
+- **Service:** Supertext's API has no service field: a briefing orders Optimisation, none Verification. *Optimisation* requires a briefing (at most 2,000 characters).
+- **Webhook, Update status as fallback, no polling:** after the first order the package registers a webhook for `translation.fused_file.completed` and `.failed` at `<site>/supertext/reviews/webhook`, once per site address and API key, only for public https addresses (`ReviewLogic.IsPublicUrl`). The site address is `SUPERTEXT_SITE_URL` (or `Supertext:SiteUrl`), else the address of the admin request. The secret (shown once by Supertext) is stored encrypted with data protection in the settings JSON (`ReviewWebhookId`, `ReviewWebhookUrl`, `ReviewWebhookKeyTag` = a hash tag of the key, `ProtectedReviewWebhookSecret`). If the secret can't be decrypted (lost data protection keys), the next order registers a new webhook. The controller only verifies the signature (Standard Webhooks, 300 s) and checks the order named in `data.translation_id`; nothing from the call is written.
+- **Table `Supertext_Review`:** a module class created by `ReviewsInstaller` on every start (new fields are added; nothing is removed), the way Xperience packages add tables. One open review per item and language; a written row is never written again; a row whose write failed can be retried with *Update status*.
+- **Web pages:** ordered from the page's tab (the page and channel are known there); an item ordered in the bulk form that is a page is written as a page too (`WebPageItemInfo` looked up). The bulk form's item selector shows Content hub items only.
+- **Not (yet):** cancelling, reviews in an E2E run (paid), Page Builder widgets.
+
+Unit tests: `ReviewLogicTests` (quotes, rounding, public addresses, briefing, signature, a two-item file through export, delivery and import).
 
 ## Supertext API (v2)
 
@@ -122,7 +161,7 @@ scripts/vendor-sdk.sh [commit-or-branch]            # or SDK_DIR=/path/to/clone 
 scripts/vendor-plugin-health.sh [commit-or-branch]  # or PLUGIN_HEALTH_DIR=/path/to/clone …
 ```
 
-run the tests and commit with a CHANGELOG entry. `COMMIT` and `VERSION` in each folder say what is bundled (SDK 0.8.0, Plugin Health 0.4.0).
+run the tests and commit with a CHANGELOG entry. `COMMIT` and `VERSION` in each folder say what is bundled (SDK 0.8.3, Plugin Health 0.4.0).
 
 ## Xperience versions
 
@@ -202,6 +241,6 @@ The package's README (shown on nuget.org) is `README.md` up to the shared plugin
 - Verified in the licensed demo (Xperience 31.11): the Supertext tab in Content hub and translating a content item into a draft. Not yet verified there: pages in a website channel, overwrite, and the taxonomy page.
 - Page Builder widgets (`ContentItemCommonDataVisualBuilderWidgets`) and linked content items aren't translated yet.
 - No *Export for translation* / *Import translation* (XLIFF/HTML) yet; the SDK's `TranslationFiles` is bundled already.
-- No Supertext Localization Review (review service) yet.
+- No Supertext Localization Review (review service) yet. Reviewed translation (Supertext linguist) is there: see *Reviewed translation*.
 - Translations run in the request; very large pages into many languages can take a minute. A background job with progress would be the next step.
 - Uses a few public types from Kentico's `*.Internal` namespaces (`IContentItemDataInfoRetriever`, `ReusableFieldSchemaUtils`, `IContentItemAssetPathProvider`, `IWebPageAclRolePermissionEvaluator`), the same AIRA uses; Kentico may change them in a refresh. The CI build against the newest 31.x and `scripts/check-xperience-api.sh` catch that.

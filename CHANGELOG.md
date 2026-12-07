@@ -4,13 +4,15 @@ All notable changes to Supertext Translation for Xperience by Kentico. Format: o
 
 ## Unreleased
 
+### Added
+
+- **Reviewed translation:** an AI translation checked by a Supertext linguist (Supertext's Verification, or Optimisation with a briefing), from the new **Supertext review** tab of items and pages: the first click shows price and delivery date per language, the second orders. **Bundled orders:** Configuration → Supertext Translation → **Reviewed translations** → *Order for several items* sends up to 50 Content hub items as one order per language. Deliveries are written into drafts like an AI translation, automatically through a webhook on public https sites, or with **Update status**. New table `Supertext_Review`, created on start. In English, German, French and Italian.
+- Bundled Supertext SDK 0.8.3 (was 0.8.0).
+- **Translate tags:** Configuration → Taxonomies → a taxonomy → **Supertext** translates the taxonomy's name and its tags' titles and descriptions from the default language into the chosen languages, so items no longer show default-language tag names ("Some of the selected tags are not translated"). Only missing translations unless *Overwrite existing translations* is on; saved right away (tags have no drafts). Needs *Update* on the Taxonomies application.
+
 ### Changed
 
 - The package's page on nuget.org shows only this plugin's description, install command and guides, without the list of all Supertext plugins. New package description: "Translate Xperience by Kentico content into 32 languages with Supertext AI and human translation, right from the administration panel."
-
-### Added
-
-- **Translate tags:** Configuration → Taxonomies → a taxonomy → **Supertext** translates the taxonomy's name and its tags' titles and descriptions from the default language into the chosen languages, so items no longer show default-language tag names ("Some of the selected tags are not translated"). Only missing translations unless *Overwrite existing translations* is on; saved right away (tags have no drafts). Needs *Update* on the Taxonomies application.
 
 ## 1.0.0 — 2026-11-30
 
