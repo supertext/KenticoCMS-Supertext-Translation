@@ -81,4 +81,16 @@
   <data name="supertext.translate.targets.explanation" xml:space="preserve"><value>Vorausgewählt: die Sprachen, in denen es dieses Element noch nicht gibt.</value></data>
   <data name="supertext.translate.targets.label" xml:space="preserve"><value>In</value></data>
   <data name="supertext.translate.updated" xml:space="preserve"><value>{0}: neuer Entwurf mit den übersetzten Texten ({1} Texte). Prüfen und veröffentlichen Sie ihn, wenn er bereit ist.</value></data>
+  <data name="supertext.taxonomy.headline" xml:space="preserve"><value>Tags mit Supertext übersetzen</value></data>
+  <data name="supertext.taxonomy.intro" xml:space="preserve"><value>Übersetzt den Namen dieser Taxonomie sowie die Titel und Beschreibungen aller ihrer Tags aus der Standardsprache in die gewählten Sprachen. Tags haben keine Entwürfe: Die Übersetzungen werden sofort gespeichert, und Sie können sie unter Tag-Verwaltung ändern.</value></data>
+  <data name="supertext.taxonomy.targets.explanation" xml:space="preserve"><value>Vorausgewählt: die Sprachen, in denen Tags noch keinen Titel haben.</value></data>
+  <data name="supertext.taxonomy.overwrite.label" xml:space="preserve"><value>Bestehende Übersetzungen überschreiben</value></data>
+  <data name="supertext.taxonomy.overwrite.explanation" xml:space="preserve"><value>Ohne diese Option werden nur Texte übersetzt, die noch keine Übersetzung haben. Mit ihr werden auch bestehende Übersetzungen ersetzt.</value></data>
+  <data name="supertext.taxonomy.translated" xml:space="preserve"><value>{0}: {1} Texte übersetzt und gespeichert.</value></data>
+  <data name="supertext.taxonomy.uptodate" xml:space="preserve"><value>{0}: nichts zu übersetzen, alle Texte haben bereits eine Übersetzung. Wählen Sie „Bestehende Übersetzungen überschreiben“, um sie zu ersetzen.</value></data>
+  <data name="supertext.taxonomy.notsaved" xml:space="preserve"><value>{0}: übersetzt, aber Xperience konnte die Tags nicht speichern. Details stehen im Ereignisprotokoll.</value></data>
+  <data name="supertext.taxonomy.shortened" xml:space="preserve"><value>{0}: {1} Titel waren länger als 200 Zeichen und wurden gekürzt. Bitte prüfen Sie sie.</value></data>
+  <data name="supertext.taxonomy.notranslatable" xml:space="preserve"><value>Diese Taxonomie hat in der Standardsprache keine Texte zum Übersetzen.</value></data>
+  <data name="supertext.taxonomy.notfound" xml:space="preserve"><value>Diese Taxonomie oder die Standardsprache wurde nicht gefunden.</value></data>
+  <data name="supertext.taxonomy.nolanguages" xml:space="preserve"><value>Wählen Sie mindestens eine Sprache ausser der Standardsprache.</value></data>
 </root>

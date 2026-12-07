@@ -81,4 +81,16 @@
   <data name="supertext.translate.targets.explanation" xml:space="preserve"><value>Présélectionnées : les langues dans lesquelles cet élément n’existe pas encore.</value></data>
   <data name="supertext.translate.targets.label" xml:space="preserve"><value>Vers</value></data>
   <data name="supertext.translate.updated" xml:space="preserve"><value>{0} : nouveau brouillon avec les textes traduits ({1} textes). Relisez-le et publiez-le lorsqu’il est prêt.</value></data>
+  <data name="supertext.taxonomy.headline" xml:space="preserve"><value>Traduire les tags avec Supertext</value></data>
+  <data name="supertext.taxonomy.intro" xml:space="preserve"><value>Traduit le nom de cette taxonomie ainsi que les titres et descriptions de tous ses tags de la langue par défaut vers les langues choisies. Les tags n’ont pas de brouillon : les traductions sont enregistrées immédiatement, et vous pouvez les modifier dans la gestion des tags.</value></data>
+  <data name="supertext.taxonomy.targets.explanation" xml:space="preserve"><value>Présélectionnées : les langues dans lesquelles des tags n’ont pas encore de titre.</value></data>
+  <data name="supertext.taxonomy.overwrite.label" xml:space="preserve"><value>Remplacer les traductions existantes</value></data>
+  <data name="supertext.taxonomy.overwrite.explanation" xml:space="preserve"><value>Sans cette option, seuls les textes qui n’ont pas encore de traduction sont traduits. Avec elle, les traductions existantes sont également remplacées.</value></data>
+  <data name="supertext.taxonomy.translated" xml:space="preserve"><value>{0} : {1} textes traduits et enregistrés.</value></data>
+  <data name="supertext.taxonomy.uptodate" xml:space="preserve"><value>{0} : rien à traduire, tous les textes ont déjà une traduction. Choisissez « Remplacer les traductions existantes » pour les remplacer.</value></data>
+  <data name="supertext.taxonomy.notsaved" xml:space="preserve"><value>{0} : traduit, mais Xperience n’a pas pu enregistrer les tags. Les détails figurent dans le journal des événements.</value></data>
+  <data name="supertext.taxonomy.shortened" xml:space="preserve"><value>{0} : {1} titre(s) dépassaient 200 caractères et ont été raccourcis. Veuillez les vérifier.</value></data>
+  <data name="supertext.taxonomy.notranslatable" xml:space="preserve"><value>Cette taxonomie n’a aucun texte à traduire dans la langue par défaut.</value></data>
+  <data name="supertext.taxonomy.notfound" xml:space="preserve"><value>Cette taxonomie ou la langue par défaut est introuvable.</value></data>
+  <data name="supertext.taxonomy.nolanguages" xml:space="preserve"><value>Choisissez au moins une langue autre que la langue par défaut.</value></data>
 </root>

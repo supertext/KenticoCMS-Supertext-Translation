@@ -59,3 +59,32 @@ public sealed class TargetLanguagesProvider(ContentLanguages languages) : IGener
     private static ObjectSelectorListItem<string> Item(ContentLanguageEntry entry)
         => new() { Value = entry.Language.Name, Text = entry.Language.DisplayName, IsValid = true };
 }
+
+/// <summary>The content languages other than the default language, for a taxonomy's Supertext page (tags are translated from the default language).</summary>
+public sealed class NonDefaultLanguagesProvider(ContentLanguages languages) : IGeneralSelectorDataProvider
+{
+    public async Task<PagedSelectListItems<string>> GetItemsAsync(string searchTerm, int pageIndex, CancellationToken cancellationToken)
+    {
+        var items = (await languages.AllAsync(cancellationToken))
+            .Where(l => !l.IsDefault)
+            .Where(l => string.IsNullOrEmpty(searchTerm)
+                || l.Language.DisplayName.Contains(searchTerm, StringComparison.CurrentCultureIgnoreCase)
+                || l.Language.Name.Contains(searchTerm, StringComparison.OrdinalIgnoreCase))
+            .Select(Item)
+            .ToList();
+        return new PagedSelectListItems<string> { Items = items, NextPageAvailable = false };
+    }
+
+    public async Task<IEnumerable<ObjectSelectorListItem<string>>> GetSelectedItemsAsync(IEnumerable<string> selectedValues, CancellationToken cancellationToken)
+    {
+        var all = await languages.AllAsync(cancellationToken);
+        return (selectedValues ?? [])
+            .Select(v => all.FirstOrDefault(l => !l.IsDefault && string.Equals(l.Language.Name, v, StringComparison.OrdinalIgnoreCase)))
+            .Where(l => l is not null)
+            .Select(Item)
+            .ToList();
+    }
+
+    private static ObjectSelectorListItem<string> Item(ContentLanguageEntry entry)
+        => new() { Value = entry.Language.Name, Text = entry.Language.DisplayName, IsValid = true };
+}
