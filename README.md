@@ -2,9 +2,10 @@
 
 Translate Xperience by Kentico content items and web pages into other languages with [Supertext](https://www.supertext.com) AI translation, right from the administration.
 
-> **In development (0.1.0).** The package builds and its unit tests pass against Xperience by Kentico 31.0 and the newest 31.x; it hasn't been run against a live Xperience installation yet. See the [CHANGELOG](https://github.com/Supertext/KenticoCMS-Supertext-Translation/blob/main/CHANGELOG.md).
+> **1.0.0**, tested in a live Xperience by Kentico 31.11 installation; built against 31.0 and checked against the newest 31.x. Install it from [NuGet](https://www.nuget.org/packages/Supertext.Kentico.Xperience.Translation). See the [CHANGELOG](https://github.com/Supertext/KenticoCMS-Supertext-Translation/blob/main/CHANGELOG.md).
 
 - **A Supertext tab** on every content item in Content hub and every page in a website channel: choose the languages and click *Translate with Supertext*. Each language gets a **draft** language version to review and publish; nothing is published automatically.
+- **Tag names:** a Supertext page in every taxonomy translates the tags' titles and descriptions into your languages, so tags show in the item's language.
 - **Overwrite** existing language versions when you want: their translated texts go into a new draft, all other fields stay as they are.
 - Translates the display name and every text, long text and rich text field that has **Include in translation** turned on (the same switch Xperience's own AIRA translation uses). Formatting and links in rich text stay intact.
 - **Language mapping** under Configuration → Supertext Translation: each content language gets its Supertext language (German (Switzerland), Swiss German, …), with an obvious suggestion preselected.
@@ -55,7 +56,7 @@ Supertext offers AI and professional translation plugins for these systems:
 | Wagtail | [Wagtail-Supertext-Translation](https://github.com/Supertext/Wagtail-Supertext-Translation) | Python package: a machine translator for wagtail-localize. | Translates pages and snippets inside wagtail-localize's editor |
 | WordPress (Polylang) | [Wordpress-Polylang-Supertext-Translation](https://github.com/Supertext/Wordpress-Polylang-Supertext-Translation) | WordPress plugin: a machine-translation service for Polylang Pro, plus professional translation orders. | AI translation next to DeepL in Polylang, and human translation orders |
 | WordPress (WPML) | [Wordpress-WPML-Supertext-Translation](https://github.com/Supertext/Wordpress-WPML-Supertext-Translation) | WordPress plugin for WPML, with bulk actions in the posts and pages lists and a Supertext box in the editor. | AI translation into your WPML languages, professional translation orders and XLIFF/HTML translation files |
-| Xperience by Kentico | [KenticoCMS-Supertext-Translation](https://github.com/Supertext/KenticoCMS-Supertext-Translation) | NuGet package for the Xperience administration: a Supertext tab on content items and web pages. | *In development:* translates content items and pages into draft language versions |
+| Xperience by Kentico | [KenticoCMS-Supertext-Translation](https://github.com/Supertext/KenticoCMS-Supertext-Translation) | NuGet package for the Xperience administration: a Supertext tab on content items and web pages. | Translates content items and pages into draft language versions |
 
 ### Product information management (PIM)
 

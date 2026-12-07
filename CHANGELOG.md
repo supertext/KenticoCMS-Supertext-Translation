@@ -4,6 +4,16 @@ All notable changes to Supertext Translation for Xperience by Kentico. Format: o
 
 ## Unreleased
 
+### Changed
+
+- The package's page on nuget.org shows only this plugin's description, install command and guides, without the list of all Supertext plugins.
+
+### Added
+
+- **Translate tags:** Configuration → Taxonomies → a taxonomy → **Supertext** translates the taxonomy's name and its tags' titles and descriptions from the default language into the chosen languages, so items no longer show default-language tag names ("Some of the selected tags are not translated"). Only missing translations unless *Overwrite existing translations* is on; saved right away (tags have no drafts). Needs *Update* on the Taxonomies application.
+
+## 1.0.0 — 2026-11-30
+
 ### Added
 
 - First version of the NuGet package `Supertext.Kentico.Xperience.Translation` for Xperience by Kentico 31 (.NET 10).

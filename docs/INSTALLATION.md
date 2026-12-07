@@ -78,6 +78,7 @@ Other environment variables (or configuration keys):
 - **Configuration → Supertext Translation:** roles need the application's *View* permission to open it and *Update* to change the settings or the mapping (Configuration → Roles → a role → Permissions → Supertext Translation).
 - **Supertext tab in Content hub:** the role's *Update* permission in the item's workspace.
 - **Supertext tab on pages:** *Update* on the website channel application, and *Update* on the page (page permissions) unless the user is an administrator.
+- **Supertext in a taxonomy** (translates tag names): *Update* on the Taxonomies application.
 - Drafts are saved with the editor's name. Xperience's workflows apply as usual: the translated draft waits in the workflow's first step.
 
 ## Version reports and the ping

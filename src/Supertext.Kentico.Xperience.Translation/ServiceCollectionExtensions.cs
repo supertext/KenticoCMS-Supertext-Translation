@@ -16,6 +16,7 @@ public static class ServiceCollectionExtensions
         services.TryAddSingleton<ContentLanguages>();
         services.TryAddSingleton<SupertextReporting>();
         services.TryAddScoped<ContentTranslator>();
+        services.TryAddScoped<TaxonomyTranslator>();
         return services;
     }
 }
