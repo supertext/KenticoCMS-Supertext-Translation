@@ -230,6 +230,7 @@ Not set up yet: `.github/workflows/e2e.yml` will start SQL Server and the demo i
 
 ## Releasing
 
+- **OpenSSF Best Practices badge** ([project 17921](https://www.bestpractices.dev/projects/17921), badge in the README): a self-assessment on bestpractices.dev, edited by Remy's GitHub account. It points to `CONTRIBUTING.md`, `SECURITY.md`, the tests, CI and these checks; when one of them changes, update the answers there too.
 1. Move the *Unreleased* entries in `CHANGELOG.md` into a new `## X.Y.Z — YYYY-MM-DD` section (keep an empty *Unreleased* above it).
 2. Set the same version in `<Version>` of `src/Supertext.Kentico.Xperience.Translation/Supertext.Kentico.Xperience.Translation.csproj` (the official version source; the settings page reads it from the assembly).
 3. Push to `main`. `release.yml` tags `vX.Y.Z` and creates the GitHub release (0.x as pre-releases). Never tag by hand.
