@@ -240,7 +240,7 @@ The package's README (shown on nuget.org) is `README.md` up to the shared plugin
 
 - Verified in the licensed demo (Xperience 31.11): the Supertext tab in Content hub and translating a content item into a draft. Not yet verified there: pages in a website channel, overwrite, and the taxonomy page.
 - Page Builder widgets (`ContentItemCommonDataVisualBuilderWidgets`) and linked content items aren't translated yet.
-- No *Export for translation* / *Import translation* (XLIFF/HTML) yet; the SDK's `TranslationFiles` is bundled already.
+- No *Export for translation* / *Import translation* (XLIFF/HTML) yet; the SDK package already has `TranslationFiles`.
 - No Supertext Localization Review (review service) yet. Reviewed translation (Supertext linguist) is there: see *Reviewed translation*.
 - Translations run in the request; very large pages into many languages can take a minute. A background job with progress would be the next step.
 - Uses a few public types from Kentico's `*.Internal` namespaces (`IContentItemDataInfoRetriever`, `ReusableFieldSchemaUtils`, `IContentItemAssetPathProvider`, `IWebPageAclRolePermissionEvaluator`), the same AIRA uses; Kentico may change them in a refresh. The CI build against the newest 31.x and `scripts/check-xperience-api.sh` catch that.

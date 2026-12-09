@@ -2,7 +2,7 @@
 
 Translate Xperience by Kentico content into 32 languages with [Supertext](https://www.supertext.com) AI and human translation, right from the administration panel.
 
-> **1.0.0**, tested in a live Xperience by Kentico 31.11 installation; built against 31.0 and checked against the newest 31.x. Install it from [NuGet](https://www.nuget.org/packages/Supertext.Kentico.Xperience.Translation). See the [CHANGELOG](https://github.com/Supertext/KenticoCMS-Supertext-Translation/blob/main/CHANGELOG.md).
+> **1.1.0**, tested in a live Xperience by Kentico 31.11 installation; built against 31.0 and checked against the newest 31.x. Install it from [NuGet](https://www.nuget.org/packages/Supertext.Kentico.Xperience.Translation). See the [CHANGELOG](https://github.com/Supertext/KenticoCMS-Supertext-Translation/blob/main/CHANGELOG.md).
 
 - **A Supertext tab** on every content item in Content hub and every page in a website channel: choose the languages and click *Translate with Supertext*. Each language gets a **draft** language version to review and publish; nothing is published automatically.
 - **Reviewed translation:** an AI translation checked by a Supertext linguist (Verification, or Optimisation with your briefing), with the price shown before you order, for one item or up to 50 at once (one order per language). Delivered texts arrive as drafts.

@@ -4,6 +4,8 @@ All notable changes to Supertext Translation for Xperience by Kentico. Format: o
 
 ## Unreleased
 
+## 1.1.0 — 2026-12-09
+
 ### Added
 
 - **Reviewed translation:** an AI translation checked by a Supertext linguist (Supertext's Verification, or Optimisation with a briefing), from the new **Supertext review** tab of items and pages: the first click shows price and delivery date per language, the second orders. **Bundled orders:** Configuration → Supertext Translation → **Reviewed translations** → *Order for several items* sends up to 50 Content hub items as one order per language. Deliveries are written into drafts like an AI translation, automatically through a webhook on public https sites, or with **Update status**. New table `Supertext_Review`, created on start. In English, German, French and Italian.
