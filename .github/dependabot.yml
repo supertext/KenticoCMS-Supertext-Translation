@@ -5,9 +5,11 @@ updates:
       - "/src/*"
       - "/tests/*"
       - "/tools/*"
-    # New versions wait a week before Dependabot proposes them (time for a bad release to be pulled).
+    # New versions wait a week before Dependabot proposes them (time for a bad release to be pulled),
+    # except Supertext's own SDK.
     cooldown:
       default-days: 7
+      exclude: ["Supertext.Sdk"]
     schedule:
       interval: "weekly"
     open-pull-requests-limit: 5

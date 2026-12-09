@@ -1,5 +1,5 @@
-using Supertext.Kentico.Xperience.Translation.Sdk.V1;
-using V2 = Supertext.Kentico.Xperience.Translation.Sdk.V2;
+using Supertext.Sdk.V1;
+using V2 = Supertext.Sdk.V2;
 
 namespace Supertext.Kentico.Xperience.Translation.Core;
 

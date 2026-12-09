@@ -38,7 +38,6 @@ src/Supertext.Kentico.Xperience.Translation/
     ReviewService.cs              quote, order, webhook registration, status, write-back
   Admin/                          administration pages, form option providers, page parameter binder
   Controllers/                    PingController (GET supertext/ping), ReviewWebhookController (POST supertext/reviews/webhook)
-lib/supertext-sdk/                bundled Supertext SDK (do not edit)
 lib/supertext-plugin-health/      bundled Supertext Plugin Health (do not edit)
 tests/                            xUnit v3 tests (Core, resources)
 tools/XperienceApiCheck/          checks the 31.0.0 build against a newer refresh (see Xperience versions)
@@ -73,7 +72,7 @@ The page preselects the languages in which the taxonomy or a tag has no title ye
 
 ## Reviewed translation
 
-An AI translation checked by a Supertext linguist: Supertext's "fused" file service on API v2 (`translate/fused/file`, `…/quote`, `…/{id}/status`, `…/{id}/translation`) through the bundled SDK's `V2.SupertextClient` (`QuoteFusedFileAsync`, `OrderFusedFileAsync`, `GetFusedFileStatusAsync`, `DownloadFusedFileAsync`, `CreateWebhookAsync`, `Webhooks.Verify`). Same workspace key as the AI translation; no separate permission (decision, December 2026): anyone who may change the item may order.
+An AI translation checked by a Supertext linguist: Supertext's "fused" file service on API v2 (`translate/fused/file`, `…/quote`, `…/{id}/status`, `…/{id}/translation`) through the Supertext SDK's `V2.SupertextClient` (`QuoteFusedFileAsync`, `OrderFusedFileAsync`, `GetFusedFileStatusAsync`, `DownloadFusedFileAsync`, `CreateWebhookAsync`, `Webhooks.Verify`). Same workspace key as the AI translation; no separate permission (decision, December 2026): anyone who may change the item may order.
 
 ```
 Supertext review tab (ContentItemReviewTab / WebPageReviewTab)        Reviewed translations → Order for several items (ReviewBulkOrder)
@@ -107,7 +106,7 @@ Unit tests: `ReviewLogicTests` (quotes, rounding, public addresses, briefing, si
 
 ## Supertext API (v2)
 
-The package uses **Supertext's API v2**, the platform API (`https://api-platform.supertext.com/v1/`), through the bundled SDK's `Sdk.V2.SupertextClient`:
+The package uses **Supertext's API v2**, the platform API (`https://api-platform.supertext.com/v1/`), through the Supertext SDK's `Supertext.Sdk.V2.SupertextClient`:
 
 - **Key:** a workspace key `st_live_…`, sent as `Authorization: Bearer <key>`. A pasted `Bearer ` is stripped (`SupertextApi.NormalizeApiKey`).
 - **Translation:** `TranslateTextsAsync` with keyed segments: plain-text segments in `POST translate/ai/text` requests of up to 10,000 characters, HTML segments in separate requests with `tag_handling: html` (so each field is translated on its own), a single longer segment through the file endpoint as an HTML document. Blank segments come back unchanged without being sent.
@@ -152,16 +151,17 @@ One hidden settings key, `SupertextTranslationSettings` (`KeyIsCustom`, `KeyIsHi
 
 The site URL is `SUPERTEXT_SITE_URL` / `Supertext:SiteUrl`, else the administration request's address. `GET /supertext/ping` answers with Plugin Health's `PingResponse` while reports are on (404 otherwise); the controller is found by MVC's application part discovery in the customer's app. Nothing here may throw into a request. Plugin Health reads the dashboard address from the embedded `lib/supertext-plugin-health/config.json` (resource name ending in `PluginHealth.config.json`; the vendor script copies it).
 
-## Bundled SDK and Plugin Health
+## Supertext SDK and bundled Plugin Health
 
-`lib/supertext-sdk/` is a copy of the .NET Supertext SDK ([Supertext-API-SDK-Guide](https://github.com/Supertext/Supertext-API-SDK-Guide), `sdk/dotnet`) with its namespace changed to `Supertext.Kentico.Xperience.Translation.Sdk` (`.V1`, `.V2`, `.Files`), compiled into the package's assembly; `lib/supertext-plugin-health/` the same for Plugin Health ([Commando-Center-Supertext-Translation](https://github.com/Supertext/Commando-Center-Supertext-Translation) → `plugin-health/dotnet`), namespace `Supertext.Kentico.Xperience.Translation.PluginHealth`. Sites install only this package. Never edit the copies: fix them upstream, then
+The package uses the .NET Supertext SDK from NuGet, [Supertext.Sdk](https://www.nuget.org/packages/Supertext.Sdk) (source: [Supertext-API-SDK-Guide](https://github.com/Supertext/Supertext-API-SDK-Guide), `sdk/dotnet`; namespaces `Supertext.Sdk`, `.V1`, `.V2`, `.Files`), as a normal package dependency: installing this package brings it along. Dependabot proposes new SDK versions right away (no cooldown for `Supertext.Sdk`). Protocol fixes go into the SDK repo and reach this package through a new SDK release; never work around them here. Until December 2026 the SDK was a renamed copy in `lib/supertext-sdk/`.
+
+`lib/supertext-plugin-health/` is still a copy of Supertext Plugin Health ([Commando-Center-Supertext-Translation](https://github.com/Supertext/Commando-Center-Supertext-Translation) → `plugin-health/dotnet`, not on NuGet), namespace `Supertext.Kentico.Xperience.Translation.PluginHealth`, compiled into the package's assembly. Never edit it: fix it upstream, then
 
 ```sh
-scripts/vendor-sdk.sh [commit-or-branch]            # or SDK_DIR=/path/to/clone scripts/vendor-sdk.sh
 scripts/vendor-plugin-health.sh [commit-or-branch]  # or PLUGIN_HEALTH_DIR=/path/to/clone …
 ```
 
-run the tests and commit with a CHANGELOG entry. `COMMIT` and `VERSION` in each folder say what is bundled (SDK 0.8.3, Plugin Health 0.4.0).
+run the tests and commit with a CHANGELOG entry. `COMMIT` and `VERSION` in the folder say what is bundled (Plugin Health 0.4.0).
 
 ## Xperience versions
 

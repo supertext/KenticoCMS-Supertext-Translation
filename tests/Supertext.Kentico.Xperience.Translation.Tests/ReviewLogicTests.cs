@@ -1,7 +1,7 @@
 using System.Text;
 using Supertext.Kentico.Xperience.Translation.Core;
-using Supertext.Kentico.Xperience.Translation.Sdk.Files;
-using Supertext.Kentico.Xperience.Translation.Sdk.V1;
+using Supertext.Sdk.Files;
+using Supertext.Sdk.V1;
 using Xunit;
 
 namespace Supertext.Kentico.Xperience.Translation.Tests;

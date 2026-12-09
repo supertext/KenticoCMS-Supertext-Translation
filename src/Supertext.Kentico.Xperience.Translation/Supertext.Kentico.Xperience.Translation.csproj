@@ -3,7 +3,7 @@
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>disable</Nullable>
-    <!-- The bundled SDK and Plugin Health use nullable annotations; this package doesn't enable nullable checks. -->
+    <!-- The bundled Plugin Health uses nullable annotations; this package doesn't enable nullable checks. -->
     <NoWarn>$(NoWarn);CS8632</NoWarn>
     <ImplicitUsings>enable</ImplicitUsings>
     <RootNamespace>Supertext.Kentico.Xperience.Translation</RootNamespace>
@@ -33,6 +33,8 @@
   <ItemGroup>
     <!-- The oldest Xperience by Kentico version the package supports (any newer 31.x works too; CI also builds against the latest). -->
     <PackageReference Include="Kentico.Xperience.Admin" Version="$(KenticoVersion)" />
+    <!-- The Supertext SDK from NuGet (https://www.nuget.org/packages/Supertext.Sdk), namespaces Supertext.Sdk, .V1, .V2 and .Files. -->
+    <PackageReference Include="Supertext.Sdk" Version="0.8.3" />
   </ItemGroup>
 
   <PropertyGroup>
@@ -45,8 +47,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <!-- The Supertext SDK, bundled (namespace Supertext.Kentico.Xperience.Translation.Sdk, .Sdk.V1 and .Sdk.V2): see lib/supertext-sdk/README.md -->
-    <Compile Include="../../lib/supertext-sdk/src/**/*.cs" Link="Sdk/%(RecursiveDir)%(Filename)%(Extension)" />
     <!-- Supertext Plugin Health, bundled (namespace Supertext.Kentico.Xperience.Translation.PluginHealth): see lib/supertext-plugin-health/README.md -->
     <Compile Include="../../lib/supertext-plugin-health/src/**/*.cs" Link="PluginHealth/%(RecursiveDir)%(Filename)%(Extension)" />
     <!-- Plugin Health reads the dashboard address from this resource (its name must end with PluginHealth.config.json). -->

@@ -1,5 +1,5 @@
 using Supertext.Kentico.Xperience.Translation.PluginHealth;
-using V2 = Supertext.Kentico.Xperience.Translation.Sdk.V2;
+using V2 = Supertext.Sdk.V2;
 
 namespace Supertext.Kentico.Xperience.Translation.Core;
 
@@ -101,7 +101,7 @@ public static class VersionReports
             SiteUrl = context.SiteUrl,
             Plugin = new NameVersion(PackageVersion.RepositoryName, string.IsNullOrEmpty(context.PackageVersion) ? "0.0.0" : context.PackageVersion),
             System = new NameVersion(SystemName, string.IsNullOrEmpty(context.XperienceVersion) ? null : context.XperienceVersion),
-            SdkVersion = Sdk.SdkInfo.Version,
+            SdkVersion = Supertext.Sdk.SdkInfo.Version,
             CallbackUrl = CallbackUrl(context.SiteUrl),
             ReportUrl = context.ReportUrl,
             KeyChecker = KeyChecker.FromDelegates(

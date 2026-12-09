@@ -70,7 +70,7 @@ public class VersionReportsTests
         Assert.Equal("KenticoCMS-Supertext-Translation", report["plugin"]!["name"]!.GetValue<string>());
         Assert.Equal("Xperience by Kentico", report["system"]!["name"]!.GetValue<string>());
         Assert.Equal("31.11.0", report["system"]!["version"]!.GetValue<string>());
-        Assert.Equal(Sdk.SdkInfo.Version, report["sdk_version"]!.GetValue<string>());
+        Assert.Equal(Supertext.Sdk.SdkInfo.Version, report["sdk_version"]!.GetValue<string>());
         Assert.DoesNotContain(Key, http.Reports.Single());
 
         var second = await VersionReports.RunAsync(ReporterAction.OnRequest, context, first.State, Key);
