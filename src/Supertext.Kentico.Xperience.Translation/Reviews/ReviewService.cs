@@ -5,9 +5,9 @@ using CMS.ContentEngine.Internal;
 using CMS.Websites.Internal;
 using Microsoft.Extensions.Caching.Memory;
 using Supertext.Kentico.Xperience.Translation.Core;
-using Supertext.Kentico.Xperience.Translation.Sdk.Files;
+using Supertext.Sdk.Files;
 using Supertext.Kentico.Xperience.Translation.Services;
-using V2 = Supertext.Kentico.Xperience.Translation.Sdk.V2;
+using V2 = Supertext.Sdk.V2;
 
 namespace Supertext.Kentico.Xperience.Translation.Reviews;
 

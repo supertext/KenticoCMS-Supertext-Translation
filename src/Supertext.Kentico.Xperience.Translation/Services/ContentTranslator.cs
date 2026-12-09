@@ -7,7 +7,7 @@ using CMS.FormEngine;
 using CMS.Helpers;
 using CMS.Websites;
 using Supertext.Kentico.Xperience.Translation.Core;
-using Supertext.Kentico.Xperience.Translation.Sdk.V1;
+using Supertext.Sdk.V1;
 
 namespace Supertext.Kentico.Xperience.Translation.Services;
 
