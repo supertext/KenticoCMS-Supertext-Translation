@@ -101,7 +101,7 @@
   <data name="supertext.review.optimisation.label" xml:space="preserve"><value>Optimiser votre relecture</value></data>
   <data name="supertext.review.optimisation.explanation" xml:space="preserve"><value>Une relecture plus approfondie avec des corrections stylistiques.</value></data>
   <data name="supertext.review.briefing.label" xml:space="preserve"><value>Briefing</value></data>
-  <data name="supertext.review.briefing.explanation" xml:space="preserve"><value>Indiquez au relecteur le ton, le public cible ou la voix de votre marque. 2 000 caractères au maximum.</value></data>
+  <data name="supertext.review.briefing.explanation" xml:space="preserve"><value>Indiquez au relecteur la tonalité, le public cible ou la voix de votre marque. 2 000 caractères au maximum.</value></data>
   <data name="supertext.review.quote.language" xml:space="preserve"><value>{0} : {1} ({2} mots), livraison prévue d’ici le {3}.</value></data>
   <data name="supertext.review.quote.total" xml:space="preserve"><value>{0} : {1} au total, livraison prévue d’ici le {2}. Rien n’est encore commandé : cliquez à nouveau sur « Commander une relecture experte » dans l’heure pour passer la commande.</value></data>
   <data name="supertext.review.ordered" xml:space="preserve"><value>Commandé : {0} en {1} pour {2}, livraison prévue d’ici le {3}. Les textes corrigés arriveront sous forme de brouillons.</value></data>
