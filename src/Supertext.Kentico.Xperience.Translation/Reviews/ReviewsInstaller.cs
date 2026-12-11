@@ -20,7 +20,7 @@ public sealed class ReviewsInstaller(IInfoProvider<ResourceInfo> resourceProvide
         var resource = resourceProvider.Get(ResourceName) ?? new ResourceInfo();
         resource.ResourceName = ResourceName;
         resource.ResourceDisplayName = "Supertext Translation";
-        resource.ResourceDescription = "Supertext AI and reviewed translation (NuGet package Supertext.Kentico.Xperience.Translation).";
+        resource.ResourceDescription = "Supertext AI translation and expert review (NuGet package Supertext.Kentico.Xperience.Translation).";
         resource.ResourceIsInDevelopment = false;
         if (resource.HasChanged)
         {
@@ -30,7 +30,7 @@ public sealed class ReviewsInstaller(IInfoProvider<ResourceInfo> resourceProvide
         var info = DataClassInfoProvider.GetDataClassInfo(SupertextReviewInfo.CLASS_NAME) ?? DataClassInfo.New(SupertextReviewInfo.CLASS_NAME);
         info.ClassName = SupertextReviewInfo.CLASS_NAME;
         info.ClassTableName = SupertextReviewInfo.CLASS_NAME.Replace('.', '_');
-        info.ClassDisplayName = "Supertext reviewed translation";
+        info.ClassDisplayName = "Supertext expert review";
         info.ClassType = ClassType.OTHER;
         info.ClassResourceID = resource.ResourceID;
 

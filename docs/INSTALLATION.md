@@ -73,9 +73,9 @@ Other environment variables (or configuration keys):
 | `SUPERTEXT_API_ENDPOINT` | `Supertext:Endpoint` | Another API address, for tests only (https, or http on localhost). |
 | `SUPERTEXT_VERSION_REPORTS` | | `0`/`false`/`off`/`no` turns version reports off, `1`/`true`/`on`/`yes` on. |
 
-## Reviewed translation
+## Expert review
 
-Editors can order an AI translation checked by a Supertext linguist (Verification, or Optimisation with a briefing) from the **Supertext review** tab of items and pages, and for several items at once under Configuration → Supertext Translation → **Reviewed translations**. It uses the same API key; anyone who may change the item may order it (it is paid per order).
+Editors can order an **expert review**, where a Supertext expert checks and corrects the AI translation (Verification, or Optimisation with a briefing) from the **Expert review** tab of items and pages, and for several items at once under Configuration → Supertext Translation → **Expert reviews**. It uses the same API key; anyone who may change the item may order it (it is paid per order).
 
 - **Table:** the package creates the table `Supertext_Review` (module *Supertext Translation*, class `Supertext.Review`) when the application starts, and adds new columns after updates. Uninstalling the package leaves the table; drop it by hand if you want.
 - **Deliveries:** after the first order the package registers a webhook at Supertext, so delivered reviews are written into drafts within seconds. That needs a public **https** address that reaches `POST /supertext/reviews/webhook` (allow it in firewalls, WAFs and authentication proxies; every call is signed). The address is taken from the admin request, or set it with the environment variable `SUPERTEXT_SITE_URL` (or `Supertext:SiteUrl` in `appsettings.json`), e.g. when the administration runs on another host than the public site. Without a public address, editors click **Update status**.
@@ -87,7 +87,7 @@ Editors can order an AI translation checked by a Supertext linguist (Verificatio
 - **Supertext tab in Content hub:** the role's *Update* permission in the item's workspace.
 - **Supertext tab on pages:** *Update* on the website channel application, and *Update* on the page (page permissions) unless the user is an administrator.
 - **Supertext in a taxonomy** (translates tag names): *Update* on the Taxonomies application.
-- **Supertext review tab:** the same as the Supertext tab. **Reviewed translations** page (history, bulk order): *View* on the Supertext Translation application; each item is ordered only if the user may change it.
+- **Expert review tab:** the same as the Supertext tab. **Expert reviews** page (history, bulk order): *View* on the Supertext Translation application; each item is ordered only if the user may change it.
 - Drafts are saved with the editor's name. Xperience's workflows apply as usual: the translated draft waits in the workflow's first step.
 
 ## Version reports and the ping

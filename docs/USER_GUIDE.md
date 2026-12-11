@@ -63,34 +63,34 @@ The taxonomy's name and every tag's title and description are translated. Tags h
 | *German: … titles were longer than 200 characters and were shortened* | Xperience allows 200 characters for a tag name. Check those tags. |
 | *German: translated, but Xperience couldn't save the tags* | Something prevented saving; details are in the event log. |
 
-## Order a reviewed translation
+## Order an expert review
 
-A reviewed translation is an AI translation checked by a Supertext linguist, for texts that must be right: **Verification** (the linguist corrects the translation) or **Optimisation** (the linguist also polishes it following your briefing). It is paid per order.
+In an **expert review**, a Supertext expert checks and corrects the AI translation, for texts that must be right: **Verification** (the expert corrects the translation) or **Optimisation** (the expert also polishes it following your briefing). It is paid per order.
 
 **One item or page:**
 
 1. Open the item (Content hub) or the page (website channel) in the language to translate from.
-2. Open the **Supertext review** tab.
+2. Open the **Expert review** tab.
 3. Under **Into**, choose the languages. Each language is a separate order at Supertext.
 4. Tick **Optimisation (with briefing)** and write the briefing (audience, tone, terms) if you want it; otherwise it is Verification.
-5. Click **Order reviewed translation**. You see the price, word count and expected delivery per language, and the total. **Nothing is ordered yet.**
-6. Click **Order reviewed translation** again within an hour, with the same languages and service, to order.
+5. Click **Order expert review**. You see the price, word count and expected delivery per language, and the total. **Nothing is ordered yet.**
+6. Click **Order expert review** again within an hour, with the same languages and service, to order.
 
-**Several items at once:** Configuration → **Supertext Translation** → **Reviewed translations** → **Order for several items**. Choose up to 50 Content hub items, the language to translate from, the languages and the service, then click twice as above. Per language, all items go to Supertext as one order, which costs less than one order per item (Supertext has a minimum price per order). Web pages are ordered on their own Supertext review tab.
+**Several items at once:** Configuration → **Supertext Translation** → **Expert reviews** → **Order for several items**. Choose up to 50 Content hub items, the language to translate from, the languages and the service, then click twice as above. Per language, all items go to Supertext as one order, which costs less than one order per item (Supertext has a minimum price per order). Web pages are ordered on their own Supertext review tab.
 
-When the linguist is done, the reviewed texts are written into **drafts** of the languages, exactly like an AI translation: review and publish them as usual. On a site that is public over https this happens automatically within seconds of the delivery. Otherwise, or to check, click **Update status** on the item's Supertext review tab or on the **Reviewed translations** page.
+When the expert is done, the corrected texts are written into **drafts** of the languages, exactly like an AI translation: review and publish them as usual. On a site that is public over https this happens automatically within seconds of the delivery. Otherwise, or to check, click **Update status** on the item's Supertext review tab or on the **Expert reviews** page.
 
-The tab lists the item's reviewed translations; the **Reviewed translations** page lists all of them.
+The tab lists the item's expert reviews; the **Expert reviews** page lists all of them.
 
 | Status | Meaning |
 | --- | --- |
-| *On its way* | Ordered; the linguist is working on it. |
+| *On its way* | Ordered; the expert is working on it. |
 | *Written into a draft* | Delivered and written. A note says if some texts were left out (markup the original doesn't have, or no translation). |
 | *Failed* | Supertext couldn't deliver, or the delivery couldn't be written (the note says why). *Update status* tries the writing again. |
 
 | Message | Meaning |
 | --- | --- |
-| *A reviewed translation into German is already on its way* | Only one open order per item and language. |
+| *An expert review into German is already on its way* | Only one open order per item and language. |
 | *Optimisation needs a briefing* | Write the briefing, or untick Optimisation. |
 | *The price has expired* | More than an hour passed since the price was shown: click again for a new one. |
 

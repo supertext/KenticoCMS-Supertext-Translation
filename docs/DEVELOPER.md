@@ -19,7 +19,7 @@ src/Supertext.Kentico.Xperience.Translation/
     LanguageMapping.cs            content languages → Supertext codes
     TranslatableFields.cs         which fields are sent, segments, display name, field sizes
     TaxonomyTexts.cs              which taxonomy and tag texts are sent, title length
-    ReviewLogic.cs                reviewed translation: files, quotes, signature, webhook address, briefing
+    ReviewLogic.cs                expert review: files, quotes, signature, webhook address, briefing
     SupertextApi.cs               the SDK's API v2 client: key, endpoint, translate, error codes
     Messages.cs                   error/key-check → resource key; HTML → plain text for notifications
     SupertextSettings.cs          settings JSON
@@ -32,7 +32,7 @@ src/Supertext.Kentico.Xperience.Translation/
     TaxonomyTranslator.cs         taxonomy and tag titles/descriptions → their per-language metadata
     SupertextReporting.cs         runs the reporter, stores its state
     XperienceCompat.cs            calls whose signature differs between 31.x refreshes
-  Reviews/                        reviewed translation (Supertext's fused file service)
+  Reviews/                        expert review (Supertext's fused file service)
     SupertextReviewInfo.cs        table Supertext_Review (object type supertexttranslation.review)
     ReviewsInstaller.cs           creates/extends the module and the table on start
     ReviewService.cs              quote, order, webhook registration, status, write-back
@@ -70,12 +70,12 @@ Configuration → Taxonomies → a taxonomy → **Supertext** (`Admin/TaxonomySu
 
 The page preselects the languages in which the taxonomy or a tag has no title yet.
 
-## Reviewed translation
+## Expert review
 
-An AI translation checked by a Supertext linguist: Supertext's "fused" file service on API v2 (`translate/fused/file`, `…/quote`, `…/{id}/status`, `…/{id}/translation`) through the Supertext SDK's `V2.SupertextClient` (`QuoteFusedFileAsync`, `OrderFusedFileAsync`, `GetFusedFileStatusAsync`, `DownloadFusedFileAsync`, `CreateWebhookAsync`, `Webhooks.Verify`). Same workspace key as the AI translation; no separate permission (decision, December 2026): anyone who may change the item may order.
+An AI translation checked and corrected by a Supertext expert: Supertext's "fused" file service on API v2 (`translate/fused/file`, `…/quote`, `…/{id}/status`, `…/{id}/translation`) through the Supertext SDK's `V2.SupertextClient` (`QuoteFusedFileAsync`, `OrderFusedFileAsync`, `GetFusedFileStatusAsync`, `DownloadFusedFileAsync`, `CreateWebhookAsync`, `Webhooks.Verify`). Same workspace key as the AI translation; no separate permission (decision, December 2026): anyone who may change the item may order.
 
 ```
-Supertext review tab (ContentItemReviewTab / WebPageReviewTab)        Reviewed translations → Order for several items (ReviewBulkOrder)
+Expert review tab (ContentItemReviewTab / WebPageReviewTab)        Expert reviews → Order for several items (ReviewBulkOrder)
    │  ReviewOrderFlow.SubmitAsync: same signature (items, source, targets, service) as the user's pending quote? → order, else quote
    ▼
 ReviewService.QuoteAsync: per item ContentTranslator.PrepareAsync (texts with Include in translation, display name);
@@ -242,6 +242,6 @@ The package's README (shown on nuget.org) is `README.md` up to the shared plugin
 - Verified in the licensed demo (Xperience 31.11): the Supertext tab in Content hub and translating a content item into a draft. Not yet verified there: pages in a website channel, overwrite, and the taxonomy page.
 - Page Builder widgets (`ContentItemCommonDataVisualBuilderWidgets`) and linked content items aren't translated yet.
 - No *Export for translation* / *Import translation* (XLIFF/HTML) yet; the SDK package already has `TranslationFiles`.
-- No Supertext Localization Review (review service) yet. Reviewed translation (Supertext linguist) is there: see *Reviewed translation*.
+- No Supertext Localization Review (review service) yet. Expert review (a Supertext expert checks and corrects the translation) is there: see *Expert review*.
 - Translations run in the request; very large pages into many languages can take a minute. A background job with progress would be the next step.
 - Uses a few public types from Kentico's `*.Internal` namespaces (`IContentItemDataInfoRetriever`, `ReusableFieldSchemaUtils`, `IContentItemAssetPathProvider`, `IWebPageAclRolePermissionEvaluator`), the same AIRA uses; Kentico may change them in a refresh. The CI build against the newest 31.x and `scripts/check-xperience-api.sh` catch that.

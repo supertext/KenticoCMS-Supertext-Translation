@@ -93,25 +93,25 @@
   <data name="supertext.taxonomy.notranslatable" xml:space="preserve"><value>Diese Taxonomie hat in der Standardsprache keine Texte zum Übersetzen.</value></data>
   <data name="supertext.taxonomy.notfound" xml:space="preserve"><value>Diese Taxonomie oder die Standardsprache wurde nicht gefunden.</value></data>
   <data name="supertext.taxonomy.nolanguages" xml:space="preserve"><value>Wählen Sie mindestens eine Sprache ausser der Standardsprache.</value></data>
-  <data name="supertext.review.tab" xml:space="preserve"><value>Supertext-Review</value></data>
-  <data name="supertext.review.headline" xml:space="preserve"><value>Geprüfte Übersetzung bestellen</value></data>
-  <data name="supertext.review.submit" xml:space="preserve"><value>Geprüfte Übersetzung bestellen</value></data>
-  <data name="supertext.review.intro" xml:space="preserve"><value>Eine KI-Übersetzung, geprüft von einer Linguistin oder einem Linguisten von Supertext. &lt;b&gt;Verification&lt;/b&gt;: Die Übersetzung wird korrigiert. &lt;b&gt;Optimisation&lt;/b&gt;: Sie wird zusätzlich nach Ihrem Briefing optimiert. Der erste Klick zeigt Preis und Liefertermin pro Sprache; bestellt wird erst mit dem zweiten Klick. Die geprüften Texte kommen als Entwürfe zurück, wie eine KI-Übersetzung.</value></data>
+  <data name="supertext.review.tab" xml:space="preserve"><value>Expertenprüfung</value></data>
+  <data name="supertext.review.headline" xml:space="preserve"><value>Expertenprüfung bestellen</value></data>
+  <data name="supertext.review.submit" xml:space="preserve"><value>Expertenprüfung bestellen</value></data>
+  <data name="supertext.review.intro" xml:space="preserve"><value>Eine Linguistin oder ein Linguist von Supertext prüft und korrigiert Ihre Übersetzung. &lt;b&gt;Verification&lt;/b&gt;: Die KI-Übersetzung wird korrigiert. &lt;b&gt;Optimisation&lt;/b&gt;: Sie wird zusätzlich nach Ihrem Briefing optimiert. Der erste Klick zeigt Preis und Liefertermin pro Sprache; bestellt wird erst mit dem zweiten Klick. Die korrigierten Texte kommen als Entwürfe zurück, wie eine KI-Übersetzung.</value></data>
   <data name="supertext.review.targets.explanation" xml:space="preserve"><value>Jede Sprache ist bei Supertext ein eigener Auftrag.</value></data>
   <data name="supertext.review.optimisation.label" xml:space="preserve"><value>Optimisation (mit Briefing)</value></data>
   <data name="supertext.review.optimisation.explanation" xml:space="preserve"><value>Ohne diese Option wird die Übersetzung geprüft und korrigiert (Verification).</value></data>
   <data name="supertext.review.briefing.label" xml:space="preserve"><value>Briefing für die Linguistin oder den Linguisten</value></data>
   <data name="supertext.review.briefing.explanation" xml:space="preserve"><value>Zielgruppe, Tonalität, Begriffe, die verwendet oder vermieden werden sollen. Höchstens 2000 Zeichen.</value></data>
   <data name="supertext.review.quote.language" xml:space="preserve"><value>{0}: {1} ({2} Wörter), voraussichtlich bis {3}.</value></data>
-  <data name="supertext.review.quote.total" xml:space="preserve"><value>{0}: insgesamt {1}, voraussichtlich bis {2}. Noch ist nichts bestellt: Klicken Sie innerhalb einer Stunde erneut auf „Geprüfte Übersetzung bestellen“, um zu bestellen.</value></data>
-  <data name="supertext.review.ordered" xml:space="preserve"><value>Bestellt: {0} auf {1} für {2}, voraussichtlich bis {3}. Die geprüften Texte kommen als Entwürfe zurück.</value></data>
-  <data name="supertext.review.alreadyopen" xml:space="preserve"><value>Eine geprüfte Übersetzung auf {0} ist bereits unterwegs.</value></data>
+  <data name="supertext.review.quote.total" xml:space="preserve"><value>{0}: insgesamt {1}, voraussichtlich bis {2}. Noch ist nichts bestellt: Klicken Sie innerhalb einer Stunde erneut auf „Expertenprüfung bestellen“, um zu bestellen.</value></data>
+  <data name="supertext.review.ordered" xml:space="preserve"><value>Bestellt: {0} auf {1} für {2}, voraussichtlich bis {3}. Die korrigierten Texte kommen als Entwürfe zurück.</value></data>
+  <data name="supertext.review.alreadyopen" xml:space="preserve"><value>Eine Expertenprüfung auf {0} ist bereits unterwegs.</value></data>
   <data name="supertext.review.briefingrequired" xml:space="preserve"><value>Optimisation braucht ein Briefing für die Linguistin oder den Linguisten.</value></data>
   <data name="supertext.review.noitems" xml:space="preserve"><value>Wählen Sie mindestens ein Element, das in der Ausgangssprache existiert und Texte zum Übersetzen hat.</value></data>
   <data name="supertext.review.toomanyitems" xml:space="preserve"><value>Höchstens {0} Elemente können zusammen bestellt werden.</value></data>
   <data name="supertext.review.nolanguages" xml:space="preserve"><value>Wählen Sie mindestens eine Sprache ausser der Ausgangssprache.</value></data>
   <data name="supertext.review.quoteexpired" xml:space="preserve"><value>Der Preis ist abgelaufen. Klicken Sie erneut, um einen neuen zu erhalten.</value></data>
-  <data name="supertext.review.history.title" xml:space="preserve"><value>&lt;b&gt;Geprüfte Übersetzungen dieses Elements&lt;/b&gt;</value></data>
+  <data name="supertext.review.history.title" xml:space="preserve"><value>&lt;b&gt;Expertenprüfungen dieses Elements&lt;/b&gt;</value></data>
   <data name="supertext.review.history.line" xml:space="preserve"><value>{0} – {1}: {2} (bestellt {3}, erwartet {4})</value></data>
   <data name="supertext.review.status.inprogress" xml:space="preserve"><value>Unterwegs</value></data>
   <data name="supertext.review.status.written" xml:space="preserve"><value>In einen Entwurf geschrieben</value></data>
@@ -119,8 +119,8 @@
   <data name="supertext.review.updatestatus" xml:space="preserve"><value>Status aktualisieren</value></data>
   <data name="supertext.review.updated" xml:space="preserve"><value>{0} geschrieben, {1} noch unterwegs, {2} fehlgeschlagen.</value></data>
   <data name="supertext.review.updatedall" xml:space="preserve"><value>{0} offene Aufträge bei Supertext abgefragt; gelieferte Prüfungen wurden in Entwürfe geschrieben.</value></data>
-  <data name="supertext.review.page" xml:space="preserve"><value>Geprüfte Übersetzungen</value></data>
-  <data name="supertext.review.history.intro" xml:space="preserve"><value>Alle in Xperience bestellten geprüften Übersetzungen. Ist diese Website öffentlich über https erreichbar, meldet Supertext Lieferungen automatisch und die geprüften Texte werden innert Sekunden in Entwürfe geschrieben; andernfalls klicken Sie auf &lt;b&gt;Status aktualisieren&lt;/b&gt;.</value></data>
+  <data name="supertext.review.page" xml:space="preserve"><value>Expertenprüfungen</value></data>
+  <data name="supertext.review.history.intro" xml:space="preserve"><value>Alle in Xperience bestellten Expertenprüfungen. Ist diese Website öffentlich über https erreichbar, meldet Supertext Lieferungen automatisch und die korrigierten Texte werden innert Sekunden in Entwürfe geschrieben; andernfalls klicken Sie auf &lt;b&gt;Status aktualisieren&lt;/b&gt;.</value></data>
   <data name="supertext.review.bulk.page" xml:space="preserve"><value>Für mehrere Elemente bestellen</value></data>
   <data name="supertext.review.bulk.items.label" xml:space="preserve"><value>Elemente</value></data>
   <data name="supertext.review.bulk.items.explanation" xml:space="preserve"><value>Elemente aus dem Content hub, höchstens 50. Pro Sprache gehen alle Elemente als ein Auftrag an Supertext (ein Mindestpreis). Webseiten bestellen Sie in ihrem Tab Supertext-Review.</value></data>
