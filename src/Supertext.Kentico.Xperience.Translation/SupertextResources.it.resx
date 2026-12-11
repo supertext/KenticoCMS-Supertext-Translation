@@ -96,17 +96,17 @@
   <data name="supertext.review.tab" xml:space="preserve"><value>Revisione esperta</value></data>
   <data name="supertext.review.headline" xml:space="preserve"><value>Ordinare una revisione esperta</value></data>
   <data name="supertext.review.submit" xml:space="preserve"><value>Ordinare una revisione esperta</value></data>
-  <data name="supertext.review.intro" xml:space="preserve"><value>Un/una linguista di Supertext controlla e corregge la Sua traduzione. &lt;b&gt;Verification&lt;/b&gt;: la traduzione IA viene corretta. &lt;b&gt;Optimisation&lt;/b&gt;: viene inoltre migliorata secondo il Suo briefing. Il primo clic mostra prezzo e data di consegna per lingua; l’ordine parte solo con il secondo clic. I testi corretti arrivano come bozze, come una traduzione IA.</value></data>
+  <data name="supertext.review.intro" xml:space="preserve"><value>Un/una linguista di Supertext controlla e corregge la Sua traduzione. Con &lt;b&gt;Ottimizzare la revisione&lt;/b&gt; la revisione è più approfondita, con correzioni stilistiche secondo il Suo briefing. Il primo clic mostra prezzo e data di consegna per lingua; l’ordine parte solo con il secondo clic. I testi corretti arrivano come bozze, come una traduzione IA.</value></data>
   <data name="supertext.review.targets.explanation" xml:space="preserve"><value>Ogni lingua è un ordine separato presso Supertext.</value></data>
-  <data name="supertext.review.optimisation.label" xml:space="preserve"><value>Optimisation (con briefing)</value></data>
-  <data name="supertext.review.optimisation.explanation" xml:space="preserve"><value>Senza questa opzione la traduzione viene verificata e corretta (Verification).</value></data>
-  <data name="supertext.review.briefing.label" xml:space="preserve"><value>Briefing per il/la linguista</value></data>
-  <data name="supertext.review.briefing.explanation" xml:space="preserve"><value>Pubblico, tono, termini da usare o evitare. Al massimo 2000 caratteri.</value></data>
+  <data name="supertext.review.optimisation.label" xml:space="preserve"><value>Ottimizzare la revisione</value></data>
+  <data name="supertext.review.optimisation.explanation" xml:space="preserve"><value>Una revisione più approfondita con correzioni stilistiche.</value></data>
+  <data name="supertext.review.briefing.label" xml:space="preserve"><value>Briefing</value></data>
+  <data name="supertext.review.briefing.explanation" xml:space="preserve"><value>Indichi al revisore il tono, il pubblico o la voce del Suo marchio. Al massimo 2000 caratteri.</value></data>
   <data name="supertext.review.quote.language" xml:space="preserve"><value>{0}: {1} ({2} parole), consegna prevista entro il {3}.</value></data>
   <data name="supertext.review.quote.total" xml:space="preserve"><value>{0}: {1} in totale, consegna prevista entro il {2}. Non è ancora stato ordinato nulla: clicchi di nuovo su «Ordinare una revisione esperta» entro un’ora per ordinare.</value></data>
   <data name="supertext.review.ordered" xml:space="preserve"><value>Ordinato: {0} in {1} per {2}, consegna prevista entro il {3}. I testi corretti arriveranno come bozze.</value></data>
   <data name="supertext.review.alreadyopen" xml:space="preserve"><value>Una revisione esperta in {0} è già in corso.</value></data>
-  <data name="supertext.review.briefingrequired" xml:space="preserve"><value>Optimisation richiede un briefing per il/la linguista.</value></data>
+  <data name="supertext.review.briefingrequired" xml:space="preserve"><value>Una revisione ottimizzata richiede un briefing per il revisore.</value></data>
   <data name="supertext.review.noitems" xml:space="preserve"><value>Scelga almeno un elemento che esiste nella lingua di partenza e contiene testi da tradurre.</value></data>
   <data name="supertext.review.toomanyitems" xml:space="preserve"><value>Si possono ordinare insieme al massimo {0} elementi.</value></data>
   <data name="supertext.review.nolanguages" xml:space="preserve"><value>Scelga almeno una lingua diversa dalla lingua di partenza.</value></data>
@@ -133,4 +133,6 @@
   <data name="supertext.review.column.ordered" xml:space="preserve"><value>Ordinato</value></data>
   <data name="supertext.review.column.due" xml:space="preserve"><value>Previsto</value></data>
   <data name="supertext.review.column.note" xml:space="preserve"><value>Nota</value></data>
+  <data name="supertext.review.service.expert" xml:space="preserve"><value>Revisione esperta</value></data>
+  <data name="supertext.review.service.optimised" xml:space="preserve"><value>Revisione esperta, ottimizzata</value></data>
 </root>

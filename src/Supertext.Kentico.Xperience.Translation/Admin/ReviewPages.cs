@@ -134,7 +134,7 @@ public sealed class ReviewOrderFlow(ReviewService reviews, SettingsStore store, 
                 response.AddInfoMessage(Format("supertext.review.quote.language", target.DisplayName, ReviewLogic.FormatPrice(target.Price, target.Currency), target.Words, Date(DateTime.UtcNow.AddSeconds(target.Seconds))));
             }
             AddSkipped(quote.Skipped, response);
-            response.AddWarningMessage(Format("supertext.review.quote.total", quote.Quote.Targets.FirstOrDefault()?.ServiceLabel ?? string.Empty, ReviewLogic.FormatPrice(quote.Quote.Total, quote.Quote.Currency), Date(quote.Quote.Due)));
+            response.AddWarningMessage(Format("supertext.review.quote.total", Format(request.Optimisation ? "supertext.review.service.optimised" : "supertext.review.service.expert"), ReviewLogic.FormatPrice(quote.Quote.Total, quote.Quote.Currency), Date(quote.Quote.Due)));
             return;
         }
         var placed = await reviews.PlaceAsync(pending.Token, request.Briefing, SiteUrl());

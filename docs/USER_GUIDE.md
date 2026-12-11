@@ -65,14 +65,14 @@ The taxonomy's name and every tag's title and description are translated. Tags h
 
 ## Order an expert review
 
-In an **expert review**, a Supertext expert checks and corrects the AI translation, for texts that must be right: **Verification** (the expert corrects the translation) or **Optimisation** (the expert also polishes it following your briefing). It is paid per order.
+In an **expert review**, a Supertext expert checks and corrects the AI translation, for texts that must be right: the expert corrects the translation (Verification), or, with **Optimise your review**, gives it a more detailed review with stylistic fixes (Optimisation) following your briefing. It is paid per order.
 
 **One item or page:**
 
 1. Open the item (Content hub) or the page (website channel) in the language to translate from.
 2. Open the **Expert review** tab.
 3. Under **Into**, choose the languages. Each language is a separate order at Supertext.
-4. Tick **Optimisation (with briefing)** and write the briefing (audience, tone, terms) if you want it; otherwise it is Verification.
+4. Tick **Optimise your review** for a more detailed review with stylistic fixes (Supertext's Optimisation) and brief your reviewer on your tone, audience or brand voice; unticked, the expert checks and corrects the translation (Verification).
 5. Click **Order expert review**. You see the price, word count and expected delivery per language, and the total. **Nothing is ordered yet.**
 6. Click **Order expert review** again within an hour, with the same languages and service, to order.
 
@@ -91,7 +91,7 @@ The tab lists the item's expert reviews; the **Expert reviews** page lists all o
 | Message | Meaning |
 | --- | --- |
 | *An expert review into German is already on its way* | Only one open order per item and language. |
-| *Optimisation needs a briefing* | Write the briefing, or untick Optimisation. |
+| *An optimised review needs a briefing for your reviewer* | Write the briefing, or untick *Optimise your review*. |
 | *The price has expired* | More than an hour passed since the price was shown: click again for a new one. |
 
 ## Errors

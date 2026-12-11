@@ -96,17 +96,17 @@
   <data name="supertext.review.tab" xml:space="preserve"><value>Expert review</value></data>
   <data name="supertext.review.headline" xml:space="preserve"><value>Order expert review</value></data>
   <data name="supertext.review.submit" xml:space="preserve"><value>Order expert review</value></data>
-  <data name="supertext.review.intro" xml:space="preserve"><value>A Supertext expert checks and corrects your translation. &lt;b&gt;Verification&lt;/b&gt;: the expert corrects the AI translation. &lt;b&gt;Optimisation&lt;/b&gt;: the expert also polishes it following your briefing. The first click shows the price and delivery date per language; nothing is ordered until you click again. The corrected texts arrive as drafts, like an AI translation.</value></data>
+  <data name="supertext.review.intro" xml:space="preserve"><value>A Supertext expert checks and corrects your translation. Tick &lt;b&gt;Optimise your review&lt;/b&gt; for a more detailed review with stylistic fixes, following your briefing. The first click shows the price and delivery date per language; nothing is ordered until you click again. The corrected texts arrive as drafts, like an AI translation.</value></data>
   <data name="supertext.review.targets.explanation" xml:space="preserve"><value>Each language is a separate order at Supertext.</value></data>
-  <data name="supertext.review.optimisation.label" xml:space="preserve"><value>Optimisation (with briefing)</value></data>
-  <data name="supertext.review.optimisation.explanation" xml:space="preserve"><value>Without this, the expert checks and corrects the translation (Verification).</value></data>
-  <data name="supertext.review.briefing.label" xml:space="preserve"><value>Briefing for the expert</value></data>
-  <data name="supertext.review.briefing.explanation" xml:space="preserve"><value>Audience, tone, terms to use or avoid. At most 2,000 characters.</value></data>
+  <data name="supertext.review.optimisation.label" xml:space="preserve"><value>Optimise your review</value></data>
+  <data name="supertext.review.optimisation.explanation" xml:space="preserve"><value>A more detailed review with stylistic fixes.</value></data>
+  <data name="supertext.review.briefing.label" xml:space="preserve"><value>Briefing</value></data>
+  <data name="supertext.review.briefing.explanation" xml:space="preserve"><value>Brief your reviewer on your tone, audience or brand voice. At most 2,000 characters.</value></data>
   <data name="supertext.review.quote.language" xml:space="preserve"><value>{0}: {1} ({2} words), expected by {3}.</value></data>
   <data name="supertext.review.quote.total" xml:space="preserve"><value>{0}: {1} in total, expected by {2}. Nothing has been ordered yet: click “Order expert review” again within an hour to place the order.</value></data>
   <data name="supertext.review.ordered" xml:space="preserve"><value>Ordered: {0} into {1} for {2}, expected by {3}. The corrected texts will arrive as drafts.</value></data>
   <data name="supertext.review.alreadyopen" xml:space="preserve"><value>An expert review into {0} is already on its way.</value></data>
-  <data name="supertext.review.briefingrequired" xml:space="preserve"><value>Optimisation needs a briefing for the expert.</value></data>
+  <data name="supertext.review.briefingrequired" xml:space="preserve"><value>An optimised review needs a briefing for your reviewer.</value></data>
   <data name="supertext.review.noitems" xml:space="preserve"><value>Choose at least one item that exists in the source language and has texts to translate.</value></data>
   <data name="supertext.review.toomanyitems" xml:space="preserve"><value>At most {0} items can be ordered together.</value></data>
   <data name="supertext.review.nolanguages" xml:space="preserve"><value>Choose at least one language other than the source language.</value></data>
@@ -133,4 +133,6 @@
   <data name="supertext.review.column.ordered" xml:space="preserve"><value>Ordered</value></data>
   <data name="supertext.review.column.due" xml:space="preserve"><value>Expected</value></data>
   <data name="supertext.review.column.note" xml:space="preserve"><value>Note</value></data>
+  <data name="supertext.review.service.expert" xml:space="preserve"><value>Expert review</value></data>
+  <data name="supertext.review.service.optimised" xml:space="preserve"><value>Expert review, optimised</value></data>
 </root>
