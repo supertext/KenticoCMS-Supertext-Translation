@@ -16,7 +16,7 @@ Translate Xperience by Kentico content into 32 languages with [Supertext](https:
 - **Language mapping** under Configuration → Supertext Translation: each content language gets its Supertext language (German (Switzerland), Swiss German, …), with an obvious suggestion preselected.
 - Uses **Supertext's API v2** (the platform API) through the bundled Supertext SDK. The UI is in English, German, French and Italian.
 
-Requires Xperience by Kentico 31 on .NET 10, and a Supertext API v2 key: [create a Supertext account](https://www.supertext.com/person/en/account/signin), then generate the key at [supertext.com → Integrations → API](https://www.supertext.com/en/integrations/api) (requires the Admin role).
+Requires Xperience by Kentico 31 on .NET 10, and a Supertext API v2 key: [create a Supertext account](https://platform.supertext.com/en/signup), then generate the key at [platform.supertext.com → Settings → Integrations → API keys](https://platform.supertext.com/en/settings/integrations).
 
 ```sh
 dotnet add package Supertext.Kentico.Xperience.Translation

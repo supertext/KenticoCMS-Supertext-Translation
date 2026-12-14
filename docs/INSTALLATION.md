@@ -8,7 +8,7 @@ For administrators of an Xperience by Kentico project. Editors: see the [user gu
 
 - **Xperience by Kentico 31** (any 31.x refresh) on **.NET 10**. .NET 8 and 9 are out of support since November 2026, and the bundled Supertext SDK targets .NET 10.
 - At least two **content languages** (Configuration → Languages).
-- A **Supertext API v2 key** (a workspace key starting with `st_live_`). No Supertext account yet? Create one at [supertext.com](https://www.supertext.com/person/en/account/signin). Generate your API key at [supertext.com → Integrations → API](https://www.supertext.com/en/integrations/api) (requires the Admin role).
+- A **Supertext API v2 key** (a workspace key starting with `st_live_`). No Supertext account yet? Create one at [platform.supertext.com](https://platform.supertext.com/en/signup). Generate your API key at [platform.supertext.com → Settings → Integrations → API keys](https://platform.supertext.com/en/settings/integrations). (Not at supertext.com → Integrations → API: those are keys for the Classic API, v1.)
 - Outgoing HTTPS from the application to `api-platform.supertext.com` (translations, key check) and, with version reports on, to `pluginhealth.supertext.com`.
 
 ## Install
@@ -100,7 +100,7 @@ With version reports on, Supertext Plugin Health may call `GET /supertext/ping?c
 | --- | --- |
 | No *Supertext Translation* application, no Supertext tab | The package isn't in the deployed application, or the role lacks the permissions above. Check that `Supertext.Kentico.Xperience.Translation.dll` is in the deployment. |
 | "No Supertext API key is set" | Enter the key under Settings, or set `SUPERTEXT_API_KEY`. |
-| "Supertext rejected the API key" | The key is wrong, expired or an API v1 key. API v2 needs a workspace key starting with `st_live_`. Generate one at [supertext.com → Integrations → API](https://www.supertext.com/en/integrations/api). |
+| "Supertext rejected the API key" | The key is wrong, expired or an API v1 key. API v2 needs a workspace key starting with `st_live_`. Generate one at [platform.supertext.com → Settings → Integrations → API keys](https://platform.supertext.com/en/settings/integrations). |
 | "… isn't mapped to a Supertext language" | Choose a Supertext language for it under Language mapping. |
 | "Your Supertext account has no credit left" | Top up the account on supertext.com. |
 | "Translated, but Xperience couldn't save the draft" | The item is locked by another user, or in a workflow step the editor may not edit. Details are in the event log (System → Event log, source `ContentTranslator`). |

@@ -17,10 +17,10 @@ public sealed record SupertextConnection(string ApiKey, string Endpoint);
 public static class SupertextApi
 {
     /// <summary>Create a Supertext account (or log in).</summary>
-    public const string SignupUrl = "https://www.supertext.com/person/en/account/signin";
+    public const string SignupUrl = "https://platform.supertext.com/en/signup";
 
-    /// <summary>Generate the AI API key (supertext.com → Integrations → API; requires the Admin role).</summary>
-    public const string ApiKeyUrl = "https://www.supertext.com/en/integrations/api";
+    /// <summary>Generate the API v2 key (platform.supertext.com → Settings → Integrations → API keys).</summary>
+    public const string ApiKeyUrl = "https://platform.supertext.com/en/settings/integrations";
 
     /// <summary>Sent with every request, after the SDK's own user agent.</summary>
     public static string UserAgent => "Supertext.Kentico.Xperience.Translation/" + PackageVersion.Current;

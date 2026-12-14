@@ -6,6 +6,8 @@ All notable changes to Supertext Translation for Xperience by Kentico. Format: o
 
 ### Changed
 
+- "No Supertext account yet?" now links to [platform.supertext.com](https://platform.supertext.com/en/signup), where accounts for API v2 are created.
+- The API key links (settings, messages, guides) now point to where API v2 keys are made: [platform.supertext.com → Settings → Integrations → API keys](https://platform.supertext.com/en/settings/integrations). supertext.com → Integrations → API gives Classic API (v1) keys, which this package can't use.
 - **Optimise your review** ("A more detailed review with stylistic fixes.") replaces the checkbox *Optimisation (with briefing)*, as on Supertext's platform; the briefing explains "Brief your reviewer on your tone, audience or brand voice", and the price message names the service *Expert review* or *Expert review, optimised*.
 - **Expert review** is the new name of the reviewed translation, as on Supertext's platform: the tab *Expert review* ("A Supertext expert checks and corrects your translation"), the button *Order expert review* and the page Configuration → Supertext Translation → *Expert reviews*, in English, German, French and Italian.
 

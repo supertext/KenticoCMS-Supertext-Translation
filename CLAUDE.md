@@ -18,10 +18,10 @@ Also: `README.md` stays a short overview linking the three guides, and `CHANGELO
 
 Everywhere an administrator enters or is told about the API key — the settings field's help text, the "no API key" / "authentication failed" messages, `docs/INSTALLATION.md`, `README.md` and the demo's `.env.example` — show both links (same as the WordPress plugin):
 
-- Create a Supertext account (or log in): https://www.supertext.com/person/en/account/signin
-- Generate the AI API key: https://www.supertext.com/en/integrations/api (supertext.com → Integrations → API; requires the **Admin** role)
+- Create a Supertext account (or log in): https://platform.supertext.com/en/signup (this package uses the platform API only; supertext.com's sign-up is for the Classic API)
+- Generate the API v2 key: https://platform.supertext.com/en/settings/integrations (platform.supertext.com → Settings → Integrations → API keys). This package uses API v2 only; the Classic API page (supertext.com → Integrations → API) gives v1 keys that don't work here.
 
-Wording: "No Supertext account yet? Create one at supertext.com. Generate your API key at supertext.com → Integrations → API (requires the Admin role)." In the UI, links open in a new tab (`target="_blank" rel="noopener"`); where the CMS shows plain text only, use the bare URLs. New screens or messages that mention the key get the links too.
+Wording: "No Supertext account yet? Create one at platform.supertext.com. Generate your API key at platform.supertext.com → Settings → Integrations → API keys." In the UI, links open in a new tab (`target="_blank" rel="noopener"`); where the CMS shows plain text only, use the bare URLs. New screens or messages that mention the key get the links too.
 
 ## UI languages (always)
 
