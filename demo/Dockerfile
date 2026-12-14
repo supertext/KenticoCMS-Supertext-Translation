@@ -7,7 +7,7 @@
 # The SDK image is also the runtime image: Kentico's database installer (dbmanager) is a
 # .NET tool that runs against the project on the first start. The template's post-actions (exit code
 # 104 with scripts off) aren't needed: the build restores and publishes itself.
-FROM mcr.microsoft.com/dotnet/sdk:10.0@sha256:8c6edfb26c85153f236d26efebd9ad349aec403583f343f201ee67838b23658d AS app
+FROM mcr.microsoft.com/dotnet/sdk:10.0@sha256:aff8e56307cc2389d1b07d60a2d9512402361d445be6e24630e1edf89ae50bcd AS app
 
 ARG KENTICO_VERSION=31.11.0
 ENV DOTNET_CLI_TELEMETRY_OPTOUT=1 \
