@@ -6,6 +6,7 @@ All notable changes to Supertext Translation for Xperience by Kentico. Format: o
 
 ### Changed
 
+- Version reports and the ping answer name the plugin by its slug, `kenticocms-supertext-translation`: the GitHub repository name in lower case, the identifier Supertext uses for it everywhere (admin plane, platform-api, Plugin Health). It sent `KenticoCMS-Supertext-Translation` before; Plugin Health maps the old name, so the installation keeps its history. Requests to the Supertext API keep their User-Agent.
 - "No Supertext account yet?" now links to [platform.supertext.com](https://platform.supertext.com/en/signup), where accounts for API v2 are created.
 - The API key links (settings, messages, guides) now point to where API v2 keys are made: [platform.supertext.com → Settings → Integrations → API keys](https://platform.supertext.com/en/settings/integrations). supertext.com → Integrations → API gives Classic API (v1) keys, which this package can't use.
 - **Optimise your review** ("A more detailed review with stylistic fixes.") replaces the checkbox *Optimisation (with briefing)*, as on Supertext's platform; the briefing explains "Brief your reviewer on your tone, audience or brand voice", and the price message names the service *Expert review* or *Expert review, optimised*.

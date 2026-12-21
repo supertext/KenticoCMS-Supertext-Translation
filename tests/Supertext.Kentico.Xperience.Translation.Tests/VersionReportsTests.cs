@@ -46,7 +46,7 @@ public class VersionReportsTests
     {
         var ok = VersionReports.Ping("abcdefghijklmnop_-12", enabled: true);
         Assert.Equal(200, ok.Status);
-        Assert.Equal("KenticoCMS-Supertext-Translation", JsonNode.Parse(ok.Body)!["plugin"]!.GetValue<string>());
+        Assert.Equal("kenticocms-supertext-translation", JsonNode.Parse(ok.Body)!["plugin"]!.GetValue<string>());
         Assert.Equal("abcdefghijklmnop_-12", JsonNode.Parse(ok.Body)!["challenge"]!.GetValue<string>());
         Assert.Equal(400, VersionReports.Ping("short", enabled: true).Status);
         Assert.Equal(404, VersionReports.Ping("abcdefghijklmnop_-12", enabled: false).Status);
@@ -67,7 +67,7 @@ public class VersionReportsTests
         Assert.Equal(["GET " + FakeHttp.Api + "account", "POST " + FakeHttp.ReportUrl], http.Requests);
         Assert.Equal("Bearer " + Key, http.Authorizations[0]);
         var report = JsonNode.Parse(http.Reports.Single())!;
-        Assert.Equal("KenticoCMS-Supertext-Translation", report["plugin"]!["name"]!.GetValue<string>());
+        Assert.Equal("kenticocms-supertext-translation", report["plugin"]!["name"]!.GetValue<string>());
         Assert.Equal("Xperience by Kentico", report["system"]!["name"]!.GetValue<string>());
         Assert.Equal("31.11.0", report["system"]!["version"]!.GetValue<string>());
         Assert.Equal(Supertext.Sdk.SdkInfo.Version, report["sdk_version"]!.GetValue<string>());

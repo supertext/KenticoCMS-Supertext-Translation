@@ -43,6 +43,9 @@ public sealed record ReportingContext(bool Enabled, string SiteUrl, string Packa
 /// </summary>
 public static class VersionReports
 {
+    /// <summary><c>plugin.name</c> and the ping answer: the plugin's slug, its GitHub repository name in lower case (integrations-demo-assets → DEMOS.md).</summary>
+    public const string PluginSlug = "kenticocms-supertext-translation";
+
     /// <summary><c>system.name</c>, in Kentico's own spelling.</summary>
     public const string SystemName = "Xperience by Kentico";
 
@@ -88,7 +91,7 @@ public static class VersionReports
     public static string CallbackUrl(string siteUrl) => siteUrl.TrimEnd('/') + "/" + PingPath;
 
     /// <summary>The ping route's answer: status, headers and body exactly as Plugin Health returns them (404 while reports are off).</summary>
-    public static PingResponse Ping(string challenge, bool enabled) => PingResponse.For(challenge, PackageVersion.RepositoryName, enabled);
+    public static PingResponse Ping(string challenge, bool enabled) => PingResponse.For(challenge, PluginSlug, enabled);
 
     /// <summary>The Plugin Health reporter for this installation, with the SDK's API v2 key check.</summary>
     /// <param name="languages">The language mapping, for <see cref="SendConfigurationAsync"/> only.</param>
@@ -99,7 +102,7 @@ public static class VersionReports
         {
             Enabled = context.Enabled,
             SiteUrl = context.SiteUrl,
-            Plugin = new NameVersion(PackageVersion.RepositoryName, string.IsNullOrEmpty(context.PackageVersion) ? "0.0.0" : context.PackageVersion),
+            Plugin = new NameVersion(PluginSlug, string.IsNullOrEmpty(context.PackageVersion) ? "0.0.0" : context.PackageVersion),
             System = new NameVersion(SystemName, string.IsNullOrEmpty(context.XperienceVersion) ? null : context.XperienceVersion),
             SdkVersion = Supertext.Sdk.SdkInfo.Version,
             CallbackUrl = CallbackUrl(context.SiteUrl),
